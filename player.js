@@ -59,6 +59,27 @@ for (const audio of players) {
 
 const categories = [...document.querySelectorAll(".categories a")];
 const sections = [...document.querySelectorAll(".modality")];
+// Reuse the credited names and icons from the listening section.
+const authors = new Map([...document.querySelectorAll(".authors > span")].map(el =>
+  [el.firstChild.textContent.trim(), el]
+));
+for (const category of categories) {
+  const roster = document.getElementById(category.getAttribute("aria-describedby"));
+  for (const member of roster.querySelectorAll("span")) {
+    const name = member.textContent.trim();
+    const author = authors.get(name);
+    if (!author) continue;
+    const label = category.textContent.trim();
+    const icon = document.createElement("a");
+    icon.className = "author-demo";
+    icon.href = category.hash;
+    icon.dataset.label = label;
+    icon.setAttribute("aria-label", name + " · " + label + " demos");
+    icon.append(category.querySelector("svg").cloneNode(true));
+    author.append(icon);
+  }
+}
+
 function showCategory() {
   const target = document.getElementById(location.hash.slice(1));
   const section = target?.closest(".modality") || sections.find(s => !s.hidden);
@@ -78,7 +99,7 @@ function showCategory() {
   if (target === section) document.getElementById("demos").scrollIntoView();
   else if (target?.matches(".example")) target.scrollIntoView();
 }
-for (const link of categories) {
+for (const link of document.querySelectorAll(".categories a, .author-demo")) {
   link.addEventListener("click", event => {
     if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
     event.preventDefault();
@@ -412,9 +433,9 @@ function setupRibbons() {
       if (side === 1) ctx.scale(-1, 1);
       const gradient = ctx.createLinearGradient(0, 0, span, 0);
       gradient.addColorStop(0, "rgba(132,164,244,0)");
-      gradient.addColorStop(.36, "#81a3c2");
-      gradient.addColorStop(.7, "#a9dfda");
-      gradient.addColorStop(1, "rgba(104,240,200,0)");
+      gradient.addColorStop(.36, "#8ab7ff");
+      gradient.addColorStop(.7, "#bca8ff");
+      gradient.addColorStop(1, "rgba(186,166,255,0)");
       ctx.strokeStyle = gradient;
       for (let n = 0; n < 18; n++) {
         const offset = n / 17;
@@ -467,3 +488,44 @@ function setupRibbons() {
   refresh();
 }
 if ("IntersectionObserver" in window && "ResizeObserver" in window) setupRibbons();
+
+// A user click can start playback even if the browser blocked an initial hover.
+const emblem = document.querySelector(".lily");
+const chime = new Audio("chime.wav");
+chime.preload = "auto";
+const hint = document.createElement("span");
+hint.className = "chime-hint";
+hint.setAttribute("role", "status");
+emblem.append(hint);
+emblem.removeAttribute("title");
+let lastStrike = -Infinity;
+let requestId = 0;
+
+async function ringBell(hover) {
+  if (hover && (document.hidden || players.some(player => !player.paused))) return;
+  // A pointer entering just before a click should trigger a single, complete chime.
+  if (!chime.paused && performance.now() - lastStrike < 500) return;
+  if (!hover) pauseOthers(null);
+  const id = ++requestId;
+  hint.textContent = "";
+  lastStrike = performance.now();
+  chime.currentTime = 0;
+  try {
+    await chime.play();
+    if (id !== requestId) return;
+    emblem.classList.remove("ringing");
+    void emblem.offsetWidth;
+    emblem.classList.add("ringing");
+  } catch (error) {
+    if (id !== requestId || error.name === "AbortError") return;
+    hint.textContent = error.name === "NotAllowedError" ? "Click to enable sound" : "Chime unavailable";
+  }
+}
+
+emblem.addEventListener("pointerenter", event => {
+  if (event.pointerType === "mouse" || (event.pointerType === "pen" && !event.buttons)) ringBell(true);
+});
+emblem.addEventListener("pointerleave", () => { hint.textContent = ""; });
+emblem.addEventListener("click", () => ringBell(false));
+chime.addEventListener("pause", () => emblem.classList.remove("ringing"));
+players.forEach(audio => audio.addEventListener("play", () => chime.pause()));
