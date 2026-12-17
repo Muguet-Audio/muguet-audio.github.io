@@ -1,28 +1,31 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" fill="none">
-  <title>Muguet — smiling lily of the valley</title>
+  <title>Muguet — lily of the valley</title>
   <defs>
-    <linearGradient id="leaf" x1="0" y1="0" x2=".75" y2="1">
-      <stop stop-color="#c9ffe1"/><stop offset=".55" stop-color="#70ecc1"/><stop offset="1" stop-color="#29b9a5"/>
+    <linearGradient id="blade" x1=".04" y1=".1" x2=".82" y2="1">
+      <stop stop-color="#ecfaf8"/><stop offset=".48" stop-color="#94c7c6"/><stop offset="1" stop-color="#4c8e97"/>
     </linearGradient>
-    <linearGradient id="petal" x1=".35" y1=".1" x2=".65" y2="1">
-      <stop stop-color="#fff"/><stop offset=".62" stop-color="#f5fff9"/><stop offset="1" stop-color="#b9f3e4"/>
+    <linearGradient id="silk" x1="0" y1=".6" x2="1" y2=".28">
+      <stop stop-color="#84aebc"/><stop offset=".38" stop-color="#e0f1f3"/><stop offset=".67" stop-color="#fff"/><stop offset="1" stop-color="#bbd6dc"/>
     </linearGradient>
-  </defs>
-  <path d="M40 107Q31 54 8 52Q5 91 40 107M37 110C59 79 80 90 110 73Q89 113 37 110" fill="url(#leaf)"/>
-  <path d="M37 105 18 72m26 36q21-11 38-15" stroke="#159684" stroke-width="2.4" stroke-linecap="round"/>
-  <path d="M39 107C37 74 28 40 47 18Q64-1 76 23M39 37Q34 21 22 26" stroke="url(#leaf)" stroke-width="5" stroke-linecap="round"/>
-  <g transform="translate(24 23) rotate(24)">
-    <path class="bell" fill="url(#petal)" d="M0 0C-12 0-10 13-14 18q2 5 9 2 5 6 10 0 6 3 9-2C10 13 12 0 0 0Z"/>
-  </g>
-  <g transform="translate(75 20) rotate(-9)">
-    <g class="bell happy">
-      <path d="M0 0C-32 0-22 30-34 44Q-32 54-20 51Q-13 61-1 55Q10 62 19 53Q31 57 35 46C22 34 33 0 0 0Z" fill="url(#petal)"/>
-      <g fill="#ffa094"><ellipse cx="-18" cy="35" rx="5" ry="3.2"/><ellipse cx="18" cy="35" rx="5" ry="3.2"/></g>
-      <path d="M-19 28q5-10 10 0M9 28q5-10 10 0M-6 34q6 10 12 0" stroke="#134547" stroke-width="3.6" stroke-linecap="round"/>
+    <linearGradient id="shade" x1="0" y1="0" x2="1" y2=".7">
+      <stop stop-color="#487885"/><stop offset="1" stop-color="#9cd1cf"/>
+    </linearGradient>
+    <g id="bloom">
+      <path fill="url(#silk)" d="M0 0C-13 1-15 12-15 18Q-15 24-20 27Q-15 29-10 26Q-8 32-2 33Q4 33 7 28Q15 32 20 27C11 22 16 11 9 4Q6 0 0 0Z"/>
+      <path fill="#f5fcff" d="M-20 27Q-14 28-10 24Q-6 31 0 31Q5 31 7 26Q13 30 20 27Q16 33 8 30Q-2 40-11 29Q-16 30-20 27"/>
+      <path fill="#598b9a" opacity=".45" d="M-10 25Q-10 10-3 5Q-8 13-7 28Z"/>
     </g>
-  </g>
-  <g fill="#ffdc83">
-    <path class="spark" d="M105 5Q106 15 114 16Q106 17 105 26Q104 17 96 16Q104 15 105 5Z"/>
-    <path class="spark" d="M17 5Q18 10 23 11Q18 12 17 17Q16 12 11 11Q16 10 17 5Z"/>
+  </defs>
+  <path fill="url(#blade)" d="M27 114C37 100 38 85 35 61C27 21 74-7 100 16C72-2 34 25 39 57C44 85 40 102 27 114Z"/>
+  <path fill="url(#blade)" d="M27 113C36 76 10 64 13 23C-1 60 25 91 27 113Z"/>
+  <path fill="url(#shade)" d="M13 23Q11 55 26 80Q30 89 27 113C39 80 21 52 13 23Z"/>
+  <path fill="url(#blade)" d="M26 115C64 107 68 80 111 64C67 68 48 100 26 115Z"/>
+  <path fill="url(#shade)" d="M27 115C67 110 87 88 111 64C77 86 69 99 27 115Z"/>
+  <path stroke="#e0f4f2" stroke-width="1.2" d="M30 114C58 106 79 82 109 65"/>
+  <g class="sprig">
+    <path d="M37 48Q40 39 55 46M47 25Q58 15 72 24M86 11Q95 11 99 18" stroke="#b7d9d8" stroke-width="2.5" stroke-linecap="round"/>
+    <g transform="translate(52 44) rotate(-18) scale(.94)"><use href="#bloom"/></g>
+    <g transform="translate(68 21) rotate(-31) scale(.77)"><use href="#bloom"/></g>
+    <g transform="translate(95 14) rotate(-41) scale(.55)"><use href="#bloom"/></g>
   </g>
 </svg>

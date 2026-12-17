@@ -266,16 +266,12 @@ button.track-label:hover, .tracks:has(.playing) .track:not(.playing) .track-labe
 .play { position: relative; }
 .playing .play::after { content: ""; position: absolute; inset: -3px; border-radius: inherit; border: 1px solid var(--role); opacity: .48; transform: scale(var(--pulse,1)); }
 @media (prefers-reduced-motion: no-preference) {
-  .lily { transform-origin: 35% 89%; animation: sprout .86s cubic-bezier(.16,.84,.23,1.2) both; }
+  .lily { transform-origin: 35% 89%; animation: sprout 1.15s cubic-bezier(.2,.8,.28,1) both; }
   .signature h1 span { animation: word-in .74s .1s cubic-bezier(.18,.9,.28,1) both; }
-  .lily .bell { transform-origin: 0 0; animation: chime 1.7s .4s ease-out backwards; }
-  .lily g:nth-child(2) > .bell { animation-delay: .5s; }
-  .lily g:nth-child(3) > .bell { animation-delay: .59s; }
-  .signature h1:hover .bell { animation: chime-again 1.6s ease-out; }
-  @keyframes sprout { from { opacity: 0; transform: rotate(-18deg) scale(.66); } }
+  .lily .sprig { transform-origin: 32% 36%; transition: transform 1s cubic-bezier(.19,.78,.25,1); }
+  .signature h1:hover .sprig { transform: rotate(-4deg); }
+  @keyframes sprout { from { opacity: 0; transform: rotate(-7deg) scale(.94); } }
   @keyframes word-in { from { opacity: 0; transform: translateX(.22em); filter: blur(6px); } }
-  @keyframes chime { 0% { transform: rotate(-20deg); } 28% { transform: rotate(12deg); } 56% { transform: rotate(-6deg); } 79% { transform: rotate(3deg); } }
-  @keyframes chime-again { 18% { transform: rotate(-18deg); } 42% { transform: rotate(10deg); } 66% { transform: rotate(-6deg); } }
   .categories::before { transition: transform .42s cubic-bezier(.22,.86,.2,1.1); }
   .categories a, .credits > div { transition: color .24s, background-color .24s; }
   .categories a:hover svg { transform: rotate(-7deg) scale(1.12); }
@@ -308,18 +304,4 @@ button.track-label:hover, .tracks:has(.playing) .track:not(.playing) .track-labe
 }
 @media (max-width: 370px) {
   #paper:not([href]) { display: flex; flex-direction: column; gap: .08rem; }
-}
-@media (prefers-reduced-motion: no-preference) {
-  .lily .spark { transform-box: fill-box; transform-origin: center; animation: sparkle 1.3s .48s backwards; }
-  .lily .spark + .spark { animation-delay: .65s; }
-  .signature h1:hover .spark { animation: twinkle 1.4s ease-in-out; }
-  .signature h1:hover .happy { animation: hop .92s cubic-bezier(.4,0,.25,1); }
-  @keyframes hop {
-    15% { transform: translateY(3px) scale(1.04,.95); }
-    35% { transform: translateY(-6px) rotate(7deg); }
-    52% { transform: translateY(1px) scale(1.02,.98); }
-    72% { transform: translateY(-3px) rotate(-4deg); }
-  }
-  @keyframes sparkle { 0% { transform: rotate(-60deg) scale(0); } 46% { transform: rotate(10deg) scale(1.25); } }
-  @keyframes twinkle { 25% { transform: rotate(45deg) scale(.55); } 55% { transform: rotate(90deg) scale(1.25); } 100% { transform: rotate(180deg); } }
 }

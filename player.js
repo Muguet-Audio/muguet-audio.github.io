@@ -342,7 +342,7 @@ function setupRibbons() {
   let aim = 0, lift = 0;
   function paint(now) {
     if (!width || !height) return;
-    const t = reducedMotion.matches ? 0 : now * .0008;
+    const t = reducedMotion.matches ? 0 : now * .00057;
     lift += (aim - lift) * .13;
     ctx.clearRect(0, 0, width, height);
     for (const side of [-1, 1]) {
@@ -351,8 +351,8 @@ function setupRibbons() {
       if (side === 1) ctx.scale(-1, 1);
       const gradient = ctx.createLinearGradient(0, 0, span, 0);
       gradient.addColorStop(0, "rgba(132,164,244,0)");
-      gradient.addColorStop(.36, "#80aaff");
-      gradient.addColorStop(.7, "#68f0c8");
+      gradient.addColorStop(.36, "#81a3c2");
+      gradient.addColorStop(.7, "#a9dfda");
       gradient.addColorStop(1, "rgba(104,240,200,0)");
       ctx.strokeStyle = gradient;
       for (let n = 0; n < 18; n++) {
