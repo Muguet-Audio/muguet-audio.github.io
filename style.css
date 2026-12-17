@@ -300,8 +300,43 @@ button.track-label:hover, .tracks:has(.playing) .track:not(.playing) .track-labe
   .categories svg { display: none; }
 }
 @media (min-width: 711px) {
-  #speech-credits { display: grid; grid-template-columns: auto auto; justify-content: center; }
+  #speech-credits { font-size: clamp(.77rem,1.7vw,.91rem); column-gap: clamp(.48rem,1.28vw,.8rem); }
+  #speech-credits span:last-child { flex-basis: 100%; text-align: center; }
 }
 @media (max-width: 370px) {
   #paper:not([href]) { display: flex; flex-direction: column; gap: .08rem; }
+}
+
+/* Local listening preview: switch all three views without touching playback. */
+.example-tools { display: flex; align-items: center; gap: .5rem; justify-content: space-between; }
+.spectrum-toggle {
+  display: inline-flex; align-items: center; justify-content: center; gap: .4rem;
+  font-size: .79rem; font-weight: 540; padding: .3rem .65rem;
+  border-radius: 2rem; color: #bfd0de; border: 1px solid #33495b; background: #132231;
+  line-height: 1.4; min-width: 7.65rem; flex-shrink: 0;
+}
+.spectrum-toggle svg { width: 1rem; height: 1rem; }
+.spectrum-toggle:hover, .spectral .spectrum-toggle { color: #baf3e3; background: #153538; border-color: #427a78; }
+.spectrum-toggle .wave, .spectral .spectrum-toggle .bars, .freq-scale { display: none; }
+.spectral .spectrum-toggle .wave { display: block; }
+.spectral .seek { height: 5.7rem; border-radius: .32rem; }
+.spectral .seek canvas { border-radius: .32rem; }
+.spectral .region { z-index: 1; background: transparent; border-color: color-mix(in srgb,currentColor 80%,transparent); }
+.spectral:not([data-scope="global"]) .region { background: color-mix(in srgb,currentColor 10%, transparent); }
+.spectral .region.hover, .spectral .region.selected { border-color: currentColor; box-shadow: inset 0 0 12px color-mix(in srgb,currentColor 20%,transparent); }
+.spectral .freq-scale { display: block; position: absolute; inset: 0 auto 0 .2rem; pointer-events: none; color: #deebf2; font: 500 .6rem ui-monospace,monospace; }
+.freq-scale span { display: block; white-space: nowrap; background: #061523a8; padding: 1px 3px; border-radius: 2px; position: absolute; top: .16rem; }
+.freq-scale span:nth-child(2) { top: 60%; transform: translateY(-50%); }
+.freq-scale span:last-child { top: auto; bottom: .16rem; }
+@media (min-width:711px) {
+  .modality:has(.spectral) .example { align-self: start; }
+}
+@media (max-width:710px) {
+  .spectrum-toggle { font-size: .76rem; padding: .42rem .6rem; min-width: 7rem; }
+  .example-tools .operation { font-size: .72rem; }
+  .spectral .seek { height: 5rem; }
+}
+@media (prefers-reduced-motion:no-preference) {
+  .seek { transition: height .3s cubic-bezier(.25,.9,.3,1); }
+  .spectrum-toggle { transition: background-color .2s, color .2s, border-color .2s; }
 }

@@ -1,6 +1,6 @@
 const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)");
 const players = [...document.querySelectorAll(".track audio")];
-function drawWave(canvas, peaks, color, progress) {
+function drawWave(canvas, peaks, color, progress, spectrum) {
   const { width, height } = canvas.getBoundingClientRect();
   if (!width || !height) return;
   const ratio = window.devicePixelRatio || 1;
@@ -13,14 +13,22 @@ function drawWave(canvas, peaks, color, progress) {
   const ctx = canvas.getContext("2d");
   ctx.setTransform(ratio, 0, 0, ratio, 0, 0);
   ctx.clearRect(0, 0, width, height);
-  const middle = height / 2;
-  const step = width / peaks.length;
-  const barWidth = Math.max(0.75, step * 0.68);
-  ctx.fillStyle = color;
-  for (const [index, peak] of peaks.entries()) {
-    ctx.globalAlpha = index / peaks.length <= progress ? 1 : 0.43;
-    const barHeight = Math.max(1, peak / 100 * (height - 5));
-    ctx.fillRect(index * step, middle - barHeight / 2, barWidth, barHeight);
+  if (spectrum) {
+    ctx.drawImage(spectrum, 0, 0, width, height);
+    if (progress > 0 && progress < 1) {
+      ctx.fillStyle = "#07111d3d";
+      ctx.fillRect(width * progress, 0, width * (1 - progress), height);
+    }
+  } else {
+    const middle = height / 2;
+    const step = width / peaks.length;
+    const barWidth = Math.max(0.75, step * 0.68);
+    ctx.fillStyle = color;
+    for (const [index, peak] of peaks.entries()) {
+      ctx.globalAlpha = index / peaks.length <= progress ? 1 : 0.43;
+      const barHeight = Math.max(1, peak / 100 * (height - 5));
+      ctx.fillRect(index * step, middle - barHeight / 2, barWidth, barHeight);
+    }
   }
   ctx.globalAlpha = 1;
   if (progress > 0 && progress < 1) {
@@ -84,6 +92,46 @@ showCategory();
 function setupExample(example) {
   const globalEdit = example.dataset.scope === "global";
   const guides = [];
+  const images = [];
+  const redraw = [];
+  const operation = example.querySelector(".operation");
+  const tools = document.createElement("div");
+  tools.className = "example-tools";
+  operation.before(tools);
+  const toggle = document.createElement("button");
+  toggle.type = "button";
+  toggle.className = "spectrum-toggle";
+  toggle.setAttribute("aria-pressed", "false");
+  toggle.setAttribute("aria-label", "Spectrogram for " + example.querySelector("h4").textContent);
+  toggle.innerHTML = `<svg aria-hidden="true" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round">
+    <path class="bars" d="M2 5v2m0 4v4m4-12v7m0 3v4m4-12v1m0 3v7m4-13v3m0 3v4m0 3v1m4-12v5m0 3v2"/>
+    <path class="wave" d="M2 9v2m4-6v10m4-13v16m4-12v8m4-6v4"/>
+  </svg><span>Spectrogram</span>`;
+  tools.append(operation, toggle);
+  let spectral = false;
+  toggle.addEventListener("click", async () => {
+    const caption = toggle.querySelector("span");
+    if (!spectral) {
+      toggle.disabled = true;
+      caption.textContent = "Loading…";
+      try {
+        await Promise.all(images.map(({image, src}) => {
+          if (!image.naturalWidth) image.src = src;
+          return image.decode();
+        }));
+      } catch {
+        caption.textContent = "Retry spectrogram";
+        return;
+      } finally {
+        toggle.disabled = false;
+      }
+    }
+    spectral = !spectral;
+    example.classList.toggle("spectral", spectral);
+    toggle.setAttribute("aria-pressed", String(spectral));
+    caption.textContent = spectral ? "Waveform" : "Spectrogram";
+    redraw.forEach(paint => paint());
+  });
   const tracks = example.querySelector(".tracks");
   function preview(seconds, source) {
     tracks.classList.add("previewing");
@@ -110,6 +158,14 @@ function setupExample(example) {
     const audio = track.querySelector("audio");
     const button = track.querySelector(".play");
     const canvas = track.querySelector("canvas");
+    const image = new Image();
+    const src = audio.getAttribute("src").replace(/^audio\//,"spectra/").replace(/\.wav$/, ".png");
+    images.push({image, src});
+    const scale = document.createElement("span");
+    scale.className = "freq-scale";
+    scale.setAttribute("aria-hidden", "true");
+    scale.innerHTML = "<span>8 kHz</span><span>1 kHz</span><span>0 Hz</span>";
+    canvas.after(scale);
     const range = track.querySelector("input");
     const time = track.querySelector(".timestamp");
     const guide = document.createElement("span");
@@ -151,7 +207,7 @@ function setupExample(example) {
         const level = peaks[Math.floor(progress * peaks.length)] || 0;
         button.style.setProperty("--pulse", 1 + level / 650);
       }
-      drawWave(canvas, peaks, color, progress);
+      drawWave(canvas, peaks, color, progress, spectral ? image : null);
     }
     function seek(seconds) {
       if (audio.readyState > 0) {
@@ -305,6 +361,7 @@ function setupExample(example) {
     audio.hidden = true;
     track.querySelector(".transport").hidden = false;
     time.hidden = false;
+    redraw.push(paint);
     new ResizeObserver(paint).observe(canvas);
     paint();
   }
@@ -312,6 +369,10 @@ function setupExample(example) {
 if ("ResizeObserver" in window && document.createElement("canvas").getContext("2d")) {
   document.documentElement.classList.add("enhanced");
   document.querySelectorAll(".example").forEach(setupExample);
+  if (new URLSearchParams(location.search).get("view") === "spectrum") {
+    const example = document.getElementById(location.hash.slice(1));
+    example?.querySelector(".spectrum-toggle")?.click();
+  }
 }
 
 // Animate only examples entering the viewport, including after a tab change.
