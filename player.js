@@ -80,9 +80,14 @@ for (const category of categories) {
   }
 }
 
-function showCategory() {
+const defaultCategory = document.getElementById("sound");
+let activeCategory = defaultCategory;
+function showCategory({ scroll = true } = {}) {
   const target = document.getElementById(location.hash.slice(1));
-  const section = target?.closest(".modality") || sections.find(s => !s.hidden);
+  const section = target?.closest(".modality") || (target ? activeCategory : defaultCategory);
+  const demos = document.getElementById("demos");
+  const previousY = window.scrollY;
+  activeCategory = section;
   for (const item of sections) {
     item.hidden = item !== section;
     if (item.hidden) item.querySelectorAll("audio").forEach(audio => {
@@ -96,7 +101,17 @@ function showCategory() {
   const index = sections.indexOf(section);
   document.querySelector(".categories").style.setProperty("--tab-x", index * 100 + "%");
   document.querySelectorAll(".credits > div").forEach((el, i) => el.classList.toggle("chosen", i === index));
-  if (target === section) document.getElementById("demos").scrollIntoView();
+  // When the new list is shorter, keep just enough room below it for the current viewport.
+  demos.style.minHeight = "";
+  if (!scroll) {
+    if (previousY > 0) {
+      const needed = previousY + window.innerHeight - demos.offsetTop;
+      if (needed > demos.offsetHeight) demos.style.minHeight = needed + "px";
+      if (window.scrollY !== previousY) window.scrollTo(0, previousY);
+    }
+    return;
+  }
+  if (target === section) demos.scrollIntoView();
   else if (target?.matches(".example")) target.scrollIntoView();
 }
 for (const link of document.querySelectorAll(".categories a, .author-demo")) {
@@ -104,10 +119,11 @@ for (const link of document.querySelectorAll(".categories a, .author-demo")) {
     if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
     event.preventDefault();
     if (location.hash !== link.hash) history.pushState(null, "", link.hash);
-    showCategory();
+    showCategory({ scroll: link.classList.contains("author-demo") });
   });
 }
-window.addEventListener("hashchange", showCategory);
+window.addEventListener("resize", () => { document.getElementById("demos").style.minHeight = ""; });
+window.addEventListener("hashchange", () => showCategory());
 showCategory();
 
 function setupExample(example) {
