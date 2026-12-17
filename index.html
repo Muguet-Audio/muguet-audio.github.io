@@ -1,0 +1,992 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Listen to Muguet edit speech, sound and music on examples from the ICASSP 2027 Audio Editing Challenge.">
+  <meta name="theme-color" content="#0c1621">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230c1621'/%3E%3Cpath stroke='%2379e4c7' stroke-width='3' stroke-linecap='round' d='M6 13v6M11 9v14M16 5v22M21 9v14M26 13v6'/%3E%3C/svg%3E">
+  <title>Muguet · Precise Audio Editing</title>
+  <link rel="stylesheet" href="style.css?v=2b1c4c8d2a">
+  <script src="player.js?v=acdd0ea4f7" defer></script>
+</head>
+<body>
+  <a class="skip" href="#demos">Skip to audio demos</a>
+  <main id="top">
+    <header class="masthead shell">
+          <h1>Muguet</h1>
+          <p class="paper-subtitle">Precise Audio Editing — Change What You Want, Preserve the Rest</p>
+          <div class="authors" aria-label="Authors">
+            <span>Hao Liang<sup>1,*</sup></span>
+            <span>Shangyue Jia<sup>1,2,*</sup></span>
+            <span>Xu Shen<sup>3</sup></span>
+            <span>Shiyu Lou<sup>1,4</sup></span>
+            <span>Siyu Chen<sup>3</sup></span>
+            <span>Jingru Ma<sup>2</sup></span>
+            <span>Enze Zhao<sup>1</sup></span>
+            <span>Wenhao Li<sup>5</sup></span>
+            <span>Lijian Yang<sup>5</sup></span>
+            <span>Yike Zhu<sup>5</sup></span>
+            <span>Jingbin Hu<sup>5</sup></span>
+            <span>Huakang Chen<sup>5</sup></span>
+            <span>Xupeng Liu<sup>6</sup></span>
+            <span>Yunxiang Chen<sup>7</sup></span>
+            <span>Houdun Liu<sup>7</sup></span>
+            <span>Su Feng<sup>7</sup></span>
+            <span>Lei Xie<sup>5</sup></span>
+            <span>Liumeng Xue<sup>1</sup></span>
+          </div>
+          <div class="affiliations" aria-label="Affiliations">
+            <span><sup>1</sup> Nanjing University</span>
+            <span><sup>2</sup> Jilin University</span>
+            <span><sup>3</sup> Waseda University</span>
+            <span><sup>4</sup> Tsinghua University</span>
+            <span><sup>5</sup> Northwestern Polytechnical University</span>
+            <span><sup>6</sup> Central South University</span>
+            <span><sup>7</sup> Shenzhen Pimei Technology Co., Ltd.</span>
+          </div>
+          <p class="equal"><sup>*</sup> Equal contribution</p>
+          <nav class="resources" aria-label="Project links">
+            <a href="#demos"><span class="mark" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>Audio demos</a>
+            <a href="https://audio-editing-challenge.github.io/"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h12v5a6 6 0 0 1-12 0V3ZM6 5H2v2a5 5 0 0 0 5 5m11-7h4v2a5 5 0 0 1-5 5m-5 2v6m-4 1h8"/></svg>Challenge</a>
+          </nav>
+    </header>
+    <div class="results-band">
+      <aside class="shell hero-result" aria-label="Single Model Track final results">
+        <div class="award">
+          <div class="award-place" aria-label="2nd place"><span>2</span><sup>nd</sup></div>
+          <div class="award-copy">
+            <strong>ICASSP 2027 Audio Editing Challenge</strong>
+            <p>Single Model Track · Exact Match Rate</p>
+            <a href="https://audio-editing-challenge.github.io/leaderboard/#final-results-track-1">Official results</a>
+          </div>
+        </div>
+          <ol class="standings">
+            <li>
+              <span class="position" aria-hidden="true">1</span>
+              <div>ControlAudio<small>MiLM Plus, Xiaomi Inc.</small></div>
+              <span class="result-score">21.67%</span>
+            </li>
+            <li class="runner-up">
+              <span class="position" aria-hidden="true">2</span>
+              <div><a href="#demos" aria-label="Muguet audio demos">Muguet</a><small>ASLP@NJU and ASLP@NPU</small></div>
+              <span class="result-score">21.13%</span>
+            </li>
+            <li>
+              <span class="position" aria-hidden="true">3</span>
+              <div>Perch AI<small>National Yang Ming Chiao Tung University</small></div>
+              <span class="result-score">19.13%</span>
+            </li>
+          </ol>
+      </aside>
+    </div>
+    <div class="shell demos" id="demos">
+      <div class="demo-intro">
+        <h2>Audio demos</h2>
+        <nav class="categories" aria-label="Audio categories">
+          <a href="#speech" aria-describedby="speech-credits">Speech</a>
+          <a href="#sound" aria-describedby="sound-credits">Sound</a>
+          <a href="#music" aria-describedby="music-credits">Music</a>
+        </nav>
+      </div>
+      <div class="credits" role="group" aria-label="Data pipeline contributors">
+        <div id="speech-credits"><strong class="sr-only">Speech data pipeline contributors</strong><span>Hao Liang</span><span>Xu Shen</span><span>Siyu Chen</span><span>Enze Zhao</span><span>Wenhao Li</span></div>
+        <div id="sound-credits"><strong class="sr-only">Sound data pipeline contributors</strong><span>Shangyue Jia</span><span>Enze Zhao</span><span>Lijian Yang</span></div>
+        <div id="music-credits"><strong class="sr-only">Music data pipeline contributors</strong><span>Shiyu Lou</span><span>Jingru Ma</span></div>
+      </div>
+      <p class="guide">Tap a highlight to listen. A full-width highlight means the edit spans the clip. Drag to seek.</p>
+      <section class="modality" id="speech" aria-labelledby="heading-speech">
+        <div class="modality-header"><h3 id="heading-speech">Speech</h3></div>
+        <article class="example" id="demo-speech" aria-labelledby="title-speech" data-regions="[[1.12, 2.85], [6.12, 8.4]]">
+          <div class="example-copy">
+            <p class="operation">Word replacement</p>
+            <h4 id="title-speech">Change “dog” to “cat”</h4>
+            <p class="instruction">Replace the spoken word “dog” with “cat”, matching the same voice and tone.</p>
+            <p class="listening-cue">Listen for both mentions, first before “stay” and then before “speaks German.”</p>
+          </div>
+          <div class="tracks">
+            <div class="track input">
+              <p class="track-label">Original</p>
+              <audio controls preload="none" aria-label="Original for Change “dog” to “cat”" src="audio/speech-input.wav"></audio>
+              <div class="transport" hidden>
+                <button type="button" class="play" aria-label="Play Original for Change “dog” to “cat”" aria-pressed="false"></button>
+                <div class="seek">
+                  <canvas data-peaks="[59,59,58,57,59,58,58,38,17,60,60,60,57,61,60,51,58,51,50,57,59,58,30,46,60,59,59,54,48,21,46,59,58,53,59,58,58,52,18,38,40,31,59,60,58,58,30,8,14,15,13,11,43,91,89,92,92,62,10,9,9,10,13,60,92,92,94,9,81,88,85,96,56,14,13,11,26,12,24,33,30,22,16,15,13,28,93,90,90,91,42,93,92,92,91,92,93,92,90,79,33,27,19,16,11,25,15,19,21,18,20,15,11,59,58,58,58,25,26,58,51,20,22,32,15,14,45,48,56,58,60,55,56,55,50,28,8,12,11,10,12,8,8,9]" aria-hidden="true"></canvas>
+                  <input type="range" min="0" max="8.707" step="0.01" value="0" aria-label="Seek in Original for Change “dog” to “cat”">
+                </div>
+              </div>
+              <p class="timestamp" hidden></p>
+              <p class="audio-error" role="status" hidden>Audio unavailable. Try playing again.</p>
+            </div>
+            <div class="track baseline">
+              <p class="track-label" title="AuK">Baseline</p>
+              <audio controls preload="none" aria-label="Baseline for Change “dog” to “cat”" src="audio/speech-baseline.wav"></audio>
+              <div class="transport" hidden>
+                <button type="button" class="play" aria-label="Play Baseline for Change “dog” to “cat”" aria-pressed="false"></button>
+                <div class="seek">
+                  <canvas data-peaks="[83,80,80,73,78,72,77,43,19,90,85,84,85,87,87,72,82,68,65,58,85,85,40,68,74,74,79,73,66,27,62,81,74,69,83,72,74,72,23,46,44,42,80,75,72,72,37,10,20,25,19,15,54,100,100,100,100,94,14,13,13,15,18,85,100,100,100,13,81,96,100,90,82,22,20,15,39,15,33,53,52,38,24,21,18,34,100,100,100,100,83,100,100,100,100,100,100,100,100,100,44,35,27,23,15,40,19,27,31,25,23,22,17,73,85,74,72,27,41,73,70,22,28,40,26,20,49,56,70,80,70,68,68,68,68,37,11,16,17,15,14,11,11,17]" aria-hidden="true"></canvas>
+                  <input type="range" min="0" max="8.7" step="0.01" value="0" aria-label="Seek in Baseline for Change “dog” to “cat”">
+                </div>
+              </div>
+              <p class="timestamp" hidden></p>
+              <p class="audio-error" role="status" hidden>Audio unavailable. Try playing again.</p>
+            </div>
+            <div class="track ours">
+              <p class="track-label">Ours</p>
+              <audio controls preload="none" aria-label="Ours for Change “dog” to “cat”" src="audio/speech-ours.wav"></audio>
+              <div class="transport" hidden>
+                <button type="button" class="play" aria-label="Play Ours for Change “dog” to “cat”" aria-pressed="false"></button>
+                <div class="seek">
+                  <canvas data-peaks="[61,61,62,58,56,60,60,25,15,64,62,61,63,69,64,56,62,53,50,49,62,60,29,50,59,59,60,58,50,22,48,63,61,56,57,100,100,96,34,36,33,69,66,62,60,33,10,13,16,13,15,48,97,91,99,98,85,10,9,10,10,11,57,100,100,100,30,51,64,81,79,67,14,17,15,13,32,15,38,32,39,21,18,13,26,98,93,93,94,67,100,98,99,99,98,99,98,83,98,35,25,22,19,13,38,18,22,25,20,21,22,16,66,46,100,78,24,20,64,52,16,26,26,18,18,50,48,64,74,63,38,62,58,46,19,10,8,9,13,11,14,10,9,10]" aria-hidden="true"></canvas>
+                  <input type="range" min="0" max="8.7" step="0.01" value="0" aria-label="Seek in Ours for Change “dog” to “cat”">
+                </div>
+              </div>
+              <p class="timestamp" hidden></p>
+              <p class="audio-error" role="status" hidden>Audio unavailable. Try playing again.</p>
+            </div>
+          </div>
+        </article>
+        <article class="example" id="demo-speech-age" aria-labelledby="title-speech-age" data-regions="[[4.02, 6.55]]">
+          <div class="example-copy">
+            <p class="operation">Number replacement</p>
+            <h4 id="title-speech-age">Change “77” to “67”</h4>
+            <p class="instruction">Replace the spoken number “77” with “67”, matching the same speaker’s voice and tone.</p>
+            <p class="listening-cue">Focus on the age just before the other speaker shouts “No!”</p>
+          </div>
+          <div class="tracks">
+            <div class="track input">
+              <p class="track-label">Original</p>
+              <audio controls preload="none" aria-label="Original for Change “77” to “67”" src="audio/speech-age-input.wav"></audio>
+              <div class="transport" hidden>
+                <button type="button" class="play" aria-label="Play Original for Change “77” to “67”" aria-pressed="false"></button>
+                <div class="seek">
+                  <canvas data-peaks="[64,71,43,47,75,63,56,73,78,55,63,52,55,54,62,31,63,52,40,75,67,66,65,69,53,33,66,68,58,56,38,61,65,60,59,58,58,60,58,48,60,40,59,58,56,62,67,60,51,30,21,59,55,63,60,66,63,66,36,66,67,35,51,56,62,60,51,61,52,47,49,37,60,61,65,57,50,43,51,39,38,59,60,41,47,55,59,64,62,61,62,64,61,64,62,64,65,64,62,66,58,41,60,45,44,50,35,37,55,38,42,54,45,34,50,59,52,46,51,57,57,34,38,51,53,49,52,57,55,61,49,43,60,37,49,42,56,53,51,44,37,37,45,46]" aria-hidden="true"></canvas>
+                  <input type="range" min="0" max="9.744" step="0.01" value="0" aria-label="Seek in Original for Change “77” to “67”">
+                </div>
+              </div>
+              <p class="timestamp" hidden></p>
+              <p class="audio-error" role="status" hidden>Audio unavailable. Try playing again.</p>
+            </div>
+            <div class="track baseline">
+              <p class="track-label" title="AuK">Baseline</p>
+              <audio controls preload="none" aria-label="Baseline for Change “77” to “67”" src="audio/speech-age-baseline.wav"></audio>
+              <div class="transport" hidden>
+                <button type="button" class="play" aria-label="Play Baseline for Change “77” to “67”" aria-pressed="false"></button>
+                <div class="seek">
+                  <canvas data-peaks="[96,98,65,72,100,89,89,100,100,97,99,81,90,86,94,53,97,76,67,99,94,99,98,96,89,60,97,94,91,88,66,94,97,99,97,96,98,96,92,84,97,66,85,90,89,100,100,100,78,53,44,87,90,98,99,100,100,100,70,100,95,63,86,88,88,91,85,92,90,87,79,64,95,90,91,82,78,76,85,74,71,99,100,72,76,90,94,97,96,92,96,98,95,93,97,97,95,90,96,97,97,73,92,72,72,84,61,60,91,69,81,83,71,63,80,84,89,82,89,90,97,61,57,94,84,86,75,89,92,100,76,71,96,74,85,67,97,88,86,82,68,58,80,100]" aria-hidden="true"></canvas>
+                  <input type="range" min="0" max="9.74" step="0.01" value="0" aria-label="Seek in Baseline for Change “77” to “67”">
+                </div>
+              </div>
+              <p class="timestamp" hidden></p>
+              <p class="audio-error" role="status" hidden>Audio unavailable. Try playing again.</p>
+            </div>
+            <div class="track ours">
+              <p class="track-label">Ours</p>
+              <audio controls preload="none" aria-label="Ours for Change “77” to “67”" src="audio/speech-age-ours.wav"></audio>
+              <div class="transport" hidden>
+                <button type="button" class="play" aria-label="Play Ours for Change “77” to “67”" aria-pressed="false"></button>
+                <div class="seek">
+                  <canvas data-peaks="[69,74,43,46,74,55,58,80,75,54,66,51,55,54,66,31,64,49,43,72,66,65,68,62,56,33,67,69,61,55,34,61,62,59,59,59,65,66,59,51,63,38,58,62,55,66,61,59,49,31,23,62,58,66,63,70,63,69,39,68,68,35,49,58,61,61,51,62,50,44,46,38,63,61,65,97,42,39,64,44,69,84,60,69,51,55,61,66,62,64,65,69,65,66,64,69,70,65,64,67,64,37,63,45,46,52,37,40,58,45,46,56,45,34,49,60,55,56,56,61,61,37,36,53,52,55,55,60,59,67,51,42,62,47,51,44,59,57,53,47,38,36,43,51]" aria-hidden="true"></canvas>
+                  <input type="range" min="0" max="9.74" step="0.01" value="0" aria-label="Seek in Ours for Change “77” to “67”">
+                </div>
+              </div>
+              <p class="timestamp" hidden></p>
+              <p class="audio-error" role="status" hidden>Audio unavailable. Try playing again.</p>
+            </div>
+          </div>
+        </article>
+        <article class="example" id="demo-speech-reply" aria-labelledby="title-speech-reply" data-regions="[[3.1, 5.94]]">
+          <div class="example-copy">
+            <p class="operation">Phrase replacement</p>
+            <h4 id="title-speech-reply">Change the reply to “Of course”</h4>
+            <p class="instruction">Replace the spoken phrase “absolutely not” with “of course”, matching the same voice and tone.</p>
+            <p class="listening-cue">Listen between the question about the burger and the next voice. Compare the restaurant ambience.</p>
+          </div>
+          <div class="tracks">
+            <div class="track input">
+              <p class="track-label">Original</p>
+              <audio controls preload="none" aria-label="Original for Change the reply to “Of course”" src="audio/speech-reply-input.wav"></audio>
+              <div class="transport" hidden>
+                <button type="button" class="play" aria-label="Play Original for Change the reply to “Of course”" aria-pressed="false"></button>
+                <div class="seek">
+                  <canvas data-peaks="[47,48,45,40,37,33,17,30,29,23,29,31,17,27,36,36,32,25,20,18,18,15,13,11,8,38,37,13,19,23,37,37,33,14,20,18,15,14,13,9,7,8,6,7,6,7,7,7,13,13,10,8,8,8,8,8,7,6,14,31,41,41,38,36,33,28,38,36,30,25,29,33,17,37,37,27,35,38,34,15,10,9,9,17,44,48,13,25,34,27,31,31,23,28,32,21,40,40,33,20,9,11,9,13,11,8,12,12,14,13,12,12,17,45,40,25,12,46,46,32,21,41,14,16,40,44,17,11,23,16,18,12,18,17,17,12,14,14,12,25,32,30,14,12]" aria-hidden="true"></canvas>
+                  <input type="range" min="0" max="7.903" step="0.01" value="0" aria-label="Seek in Original for Change the reply to “Of course”">
+                </div>
+              </div>
+              <p class="timestamp" hidden></p>
+              <p class="audio-error" role="status" hidden>Audio unavailable. Try playing again.</p>
+            </div>
+            <div class="track baseline">
+              <p class="track-label" title="AuK">Baseline</p>
+              <audio controls preload="none" aria-label="Baseline for Change the reply to “Of course”" src="audio/speech-reply-baseline.wav"></audio>
+              <div class="transport" hidden>
+                <button type="button" class="play" aria-label="Play Baseline for Change the reply to “Of course”" aria-pressed="false"></button>
+                <div class="seek">
+                  <canvas data-peaks="[60,60,54,49,39,36,19,37,41,31,37,38,20,30,44,42,36,27,23,19,18,15,16,13,6,47,47,13,21,28,47,43,39,15,25,25,19,17,16,8,6,7,4,3,1,4,1,1,1,1,1,3,4,1,1,1,1,1,16,38,49,50,44,43,36,31,47,43,37,30,35,40,19,47,44,35,39,46,39,18,6,2,1,11,47,51,40,12,13,26,17,23,30,43,38,25,9,16,14,14,12,2,1,1,1,1,14,13,15,12,16,10,17,50,45,27,7,51,56,35,27,49,13,18,46,50,21,11,26,20,20,16,17,17,18,12,17,17,18,32,36,33,15,25]" aria-hidden="true"></canvas>
+                  <input type="range" min="0" max="7.9" step="0.01" value="0" aria-label="Seek in Baseline for Change the reply to “Of course”">
+                </div>
+              </div>
+              <p class="timestamp" hidden></p>
+              <p class="audio-error" role="status" hidden>Audio unavailable. Try playing again.</p>
+            </div>
+            <div class="track ours">
+              <p class="track-label">Ours</p>
+              <audio controls preload="none" aria-label="Ours for Change the reply to “Of course”" src="audio/speech-reply-ours.wav"></audio>
+              <div class="transport" hidden>
+                <button type="button" class="play" aria-label="Play Ours for Change the reply to “Of course”" aria-pressed="false"></button>
+                <div class="seek">
+                  <canvas data-peaks="[47,52,46,42,36,31,19,30,30,24,30,32,17,24,37,38,34,26,21,18,18,13,16,11,8,40,41,12,18,25,40,38,34,16,19,19,14,16,16,9,8,9,7,6,6,7,8,7,13,12,10,8,8,9,9,8,7,6,14,34,43,42,39,36,33,29,40,37,31,26,29,33,17,41,36,29,38,41,37,17,11,9,10,47,40,18,20,39,49,38,30,20,31,30,24,17,11,9,9,10,8,11,9,12,10,8,12,13,15,13,11,10,16,45,40,26,10,41,50,35,22,43,14,16,41,45,23,11,23,17,18,13,18,18,19,15,15,13,13,26,32,30,16,10]" aria-hidden="true"></canvas>
+                  <input type="range" min="0" max="7.9" step="0.01" value="0" aria-label="Seek in Ours for Change the reply to “Of course”">
+                </div>
+              </div>
+              <p class="timestamp" hidden></p>
+              <p class="audio-error" role="status" hidden>Audio unavailable. Try playing again.</p>
+            </div>
+          </div>
+        </article>
+        <article class="example" id="demo-speech-delete" aria-labelledby="title-speech-delete" data-regions="[[3.32, 6.95]]">
+          <div class="example-copy">
+            <p class="operation">Word deletion</p>
+            <h4 id="title-speech-delete">Remove “Honestly”</h4>
+            <p class="instruction">Cut “Honestly” from the start of the answer. Keep the music playing.</p>
+            <p class="listening-cue">Listen for how the answer starts after “on this map.” Follow the music across the cut.</p>
+          </div>
+          <div class="tracks">
+            <div class="track input">
+              <p class="track-label">Original</p>
+              <audio controls preload="none" aria-label="Original for Remove “Honestly”" src="audio/speech-delete-input.wav"></audio>
+              <div class="transport" hidden>
+                <button type="button" class="play" aria-label="Play Original for Remove “Honestly”" aria-pressed="false"></button>
+                <div class="seek">
+                  <canvas data-peaks="[21,18,30,23,14,12,14,16,17,20,20,21,19,17,23,24,25,20,26,27,35,33,23,40,32,37,30,22,32,27,21,28,24,15,18,36,36,33,30,31,32,32,30,28,22,26,22,30,30,28,28,31,29,23,9,10,10,31,29,29,23,22,33,24,18,23,17,13,14,34,38,32,32,22,16,15,13,34,24,8,8,8,34,33,32,30,32,22,32,27,10,29,31,12,11,14,13,19,17,33,31,24,30,28,29,30,28,31,19,20,11,22,25,20,30,22,30,22,27,25,32,34,33,26,27,27,13,9,31,31,33,32,15,9,10,10,14,13,16,16,20,23,32,35]" aria-hidden="true"></canvas>
+                  <input type="range" min="0" max="19.294" step="0.01" value="0" aria-label="Seek in Original for Remove “Honestly”">
+                </div>
+              </div>
+              <p class="timestamp" hidden></p>
+              <p class="audio-error" role="status" hidden>Audio unavailable. Try playing again.</p>
+            </div>
+            <div class="track baseline">
+              <p class="track-label" title="AuK">Baseline</p>
+              <audio controls preload="none" aria-label="Baseline for Remove “Honestly”" src="audio/speech-delete-baseline.wav"></audio>
+              <div class="transport" hidden>
+                <button type="button" class="play" aria-label="Play Baseline for Remove “Honestly”" aria-pressed="false"></button>
+                <div class="seek">
+                  <canvas data-peaks="[0,0,0,0,1,1,0,0,0,0,0,0,0,1,5,0,3,4,15,24,38,34,28,50,30,45,31,23,35,24,18,32,32,5,17,52,38,35,36,37,34,36,35,28,23,30,30,34,30,30,30,31,30,26,9,5,7,39,33,34,30,25,41,21,21,25,18,12,18,39,42,42,36,24,18,16,15,37,29,7,9,9,35,33,36,35,36,24,33,30,8,32,35,14,10,13,16,18,16,36,29,23,33,31,30,35,32,34,20,23,7,28,30,22,35,24,32,24,30,28,33,41,32,29,27,29,15,8,33,31,33,33,21,9,9,10,13,13,15,18,22,24,35,46]" aria-hidden="true"></canvas>
+                  <input type="range" min="0" max="19.28" step="0.01" value="0" aria-label="Seek in Baseline for Remove “Honestly”">
+                </div>
+              </div>
+              <p class="timestamp" hidden></p>
+              <p class="audio-error" role="status" hidden>Audio unavailable. Try playing again.</p>
+            </div>
+            <div class="track ours">
+              <p class="track-label">Ours</p>
+              <audio controls preload="none" aria-label="Ours for Remove “Honestly”" src="audio/speech-delete-ours.wav"></audio>
+              <div class="transport" hidden>
+                <button type="button" class="play" aria-label="Play Ours for Remove “Honestly”" aria-pressed="false"></button>
+                <div class="seek">
+                  <canvas data-peaks="[23,20,30,23,14,13,13,15,18,20,21,22,19,17,23,24,25,23,28,32,36,37,23,43,32,41,34,23,33,30,17,27,23,17,40,37,31,36,31,30,27,12,38,33,33,33,33,30,26,16,9,10,8,39,33,34,27,38,36,20,24,18,17,8,42,42,39,38,28,24,35,32,33,39,18,15,14,33,35,34,35,36,32,34,31,15,17,38,23,10,11,12,14,14,39,35,26,36,30,36,32,34,31,35,31,15,11,29,19,35,29,34,32,25,31,36,37,39,26,28,27,28,20,33,35,35,34,30,11,12,10,11,10,9,9,10,14,15,17,15,22,24,33,37]" aria-hidden="true"></canvas>
+                  <input type="range" min="0" max="19.28" step="0.01" value="0" aria-label="Seek in Ours for Remove “Honestly”">
+                </div>
+              </div>
+              <p class="timestamp" hidden></p>
+              <p class="audio-error" role="status" hidden>Audio unavailable. Try playing again.</p>
+            </div>
+          </div>
+        </article>
+        <article class="example" id="demo-speech-mute" aria-labelledby="title-speech-mute" data-regions="[[0, 3.12]]">
+          <div class="example-copy">
+            <p class="operation">Sentence muting</p>
+            <h4 id="title-speech-mute">Mute the opening sentence</h4>
+            <p class="instruction">Mute the entire first sentence &quot;小狗真好玩儿&quot;.</p>
+            <p class="listening-cue">Compare the opening Mandarin line, then listen for the squeak and the next line.</p>
+          </div>
+          <div class="tracks">
+            <div class="track input">
+              <p class="track-label">Original</p>
+              <audio controls preload="none" aria-label="Original for Mute the opening sentence" src="audio/speech-mute-input.wav"></audio>
+              <div class="transport" hidden>
+                <button type="button" class="play" aria-label="Play Original for Mute the opening sentence" aria-pressed="false"></button>
+                <div class="seek">
+                  <canvas data-peaks="[12,37,40,40,26,20,39,48,47,30,45,39,16,38,39,23,41,42,19,35,36,34,30,31,32,26,20,16,10,11,9,9,10,9,14,14,12,12,12,11,11,10,12,12,33,31,22,13,16,23,24,28,23,14,15,29,28,14,12,14,14,21,20,22,21,16,30,43,45,35,27,22,20,32,35,26,29,35,28,38,37,35,30,22,19,13,12,12,13,21,28,20,12,12,11,15,16,11,10,12,10,28,25,38,34,25,15,17,19,12,20,27,23,19,30,41,45,27,37,45,37,30,13,41,41,40,37,33,13,10,10,9,7,7,8,9,11,8,12,14,47,48,46,32]" aria-hidden="true"></canvas>
+                  <input type="range" min="0" max="7.216" step="0.01" value="0" aria-label="Seek in Original for Mute the opening sentence">
+                </div>
+              </div>
+              <p class="timestamp" hidden></p>
+              <p class="audio-error" role="status" hidden>Audio unavailable. Try playing again.</p>
+            </div>
+            <div class="track baseline">
+              <p class="track-label" title="AuK">Baseline</p>
+              <audio controls preload="none" aria-label="Baseline for Mute the opening sentence" src="audio/speech-mute-baseline.wav"></audio>
+              <div class="transport" hidden>
+                <button type="button" class="play" aria-label="Play Baseline for Mute the opening sentence" aria-pressed="false"></button>
+                <div class="seek">
+                  <canvas data-peaks="[22,42,47,48,30,25,48,64,63,37,62,46,21,46,43,28,45,50,26,43,43,39,36,32,34,34,34,21,13,15,12,10,12,11,13,18,16,15,15,15,13,14,16,17,37,36,26,17,21,27,30,32,36,19,18,38,33,17,16,19,21,26,28,26,25,18,38,44,51,47,36,27,23,42,44,37,31,46,39,50,51,48,37,29,24,15,15,16,15,29,35,31,18,17,15,21,21,20,15,14,12,28,31,48,41,32,20,20,25,15,20,34,28,23,29,47,56,41,22,60,50,39,17,41,50,49,49,39,20,12,13,12,13,9,11,11,15,10,11,14,45,59,57,61]" aria-hidden="true"></canvas>
+                  <input type="range" min="0" max="7.2" step="0.01" value="0" aria-label="Seek in Baseline for Mute the opening sentence">
+                </div>
+              </div>
+              <p class="timestamp" hidden></p>
+              <p class="audio-error" role="status" hidden>Audio unavailable. Try playing again.</p>
+            </div>
+            <div class="track ours">
+              <p class="track-label">Ours</p>
+              <audio controls preload="none" aria-label="Ours for Mute the opening sentence" src="audio/speech-mute-ours.wav"></audio>
+              <div class="transport" hidden>
+                <button type="button" class="play" aria-label="Play Ours for Mute the opening sentence" aria-pressed="false"></button>
+                <div class="seek">
+                  <canvas data-peaks="[13,14,12,13,14,15,12,31,32,15,16,16,17,12,16,15,10,14,10,12,11,11,10,11,15,12,10,12,10,13,9,8,11,10,9,14,12,12,12,11,10,10,13,12,34,31,22,14,15,21,23,26,26,15,15,28,27,14,13,14,14,21,22,22,22,16,33,38,44,40,29,23,18,38,36,29,26,39,30,39,39,35,34,23,19,12,12,12,11,20,29,25,12,13,11,14,16,12,10,11,9,28,29,39,38,27,16,15,17,12,18,26,23,19,24,40,50,36,21,50,43,36,13,37,41,42,42,37,16,10,10,9,10,7,8,9,12,8,9,16,40,57,48,41]" aria-hidden="true"></canvas>
+                  <input type="range" min="0" max="7.2" step="0.01" value="0" aria-label="Seek in Ours for Mute the opening sentence">
+                </div>
+              </div>
+              <p class="timestamp" hidden></p>
+              <p class="audio-error" role="status" hidden>Audio unavailable. Try playing again.</p>
+            </div>
+          </div>
+        </article>
+        <article class="example" id="demo-speech-beep" aria-labelledby="title-speech-beep" data-regions="[[4.8, 7.4]]">
+          <div class="example-copy">
+            <p class="operation">Censoring</p>
+            <h4 id="title-speech-beep">Censor one word with a beep</h4>
+            <p class="instruction">Cover the word “shit” with a beep.</p>
+            <p class="listening-cue">Listen for the beep over the final word and the music underneath.</p>
+          </div>
+          <div class="tracks">
+            <div class="track input">
+              <p class="track-label">Original</p>
+              <audio controls preload="none" aria-label="Original for Censor one word with a beep" src="audio/speech-beep-input.wav"></audio>
+              <div class="transport" hidden>
+                <button type="button" class="play" aria-label="Play Original for Censor one word with a beep" aria-pressed="false"></button>
+                <div class="seek">
+                  <canvas data-peaks="[39,37,37,38,35,37,43,43,45,44,44,45,40,35,35,47,40,42,42,45,43,40,42,42,39,37,50,37,45,43,46,42,43,49,49,48,44,46,38,47,38,40,45,40,47,44,42,39,46,39,39,44,40,39,42,39,45,42,37,44,49,34,41,45,45,44,43,41,40,40,41,41,44,42,38,39,41,39,43,38,41,35,42,39,40,38,42,47,50,50,48,49,43,49,51,36,49,53,51,55,43,41,39,44,41,42,48,53,47,49,38,40,47,45,50,43,49,50,50,49,51,44,46,42,50,48,43,48,46,51,49,47,46,46,47,52,48,48,46,51,50,50,46,44]" aria-hidden="true"></canvas>
+                  <input type="range" min="0" max="10.0" step="0.01" value="0" aria-label="Seek in Original for Censor one word with a beep">
+                </div>
+              </div>
+              <p class="timestamp" hidden></p>
+              <p class="audio-error" role="status" hidden>Audio unavailable. Try playing again.</p>
+            </div>
+            <div class="track baseline">
+              <p class="track-label" title="AuK">Baseline</p>
+              <audio controls preload="none" aria-label="Baseline for Censor one word with a beep" src="audio/speech-beep-baseline.wav"></audio>
+              <div class="transport" hidden>
+                <button type="button" class="play" aria-label="Play Baseline for Censor one word with a beep" aria-pressed="false"></button>
+                <div class="seek">
+                  <canvas data-peaks="[58,34,41,37,36,40,66,68,53,64,73,66,60,42,42,65,66,56,65,58,62,48,69,68,57,68,50,45,50,58,68,46,77,68,61,55,57,65,58,66,65,52,45,52,70,62,58,59,75,67,62,68,60,49,68,57,65,55,55,69,68,43,51,64,70,68,63,45,59,54,59,66,59,48,42,48,45,50,48,54,54,43,52,54,62,61,58,94,100,97,80,76,76,81,66,58,69,99,94,100,73,66,47,48,58,65,62,54,55,49,41,53,52,52,53,62,47,52,61,57,62,85,62,81,79,84,93,86,81,91,85,88,86,79,74,90,86,84,82,88,95,92,86,90]" aria-hidden="true"></canvas>
+                  <input type="range" min="0" max="10.0" step="0.01" value="0" aria-label="Seek in Baseline for Censor one word with a beep">
+                </div>
+              </div>
+              <p class="timestamp" hidden></p>
+              <p class="audio-error" role="status" hidden>Audio unavailable. Try playing again.</p>
+            </div>
+            <div class="track ours">
+              <p class="track-label">Ours</p>
+              <audio controls preload="none" aria-label="Ours for Censor one word with a beep" src="audio/speech-beep-ours.wav"></audio>
+              <div class="transport" hidden>
+                <button type="button" class="play" aria-label="Play Ours for Censor one word with a beep" aria-pressed="false"></button>
+                <div class="seek">
+                  <canvas data-peaks="[38,38,39,35,31,35,43,44,45,44,41,43,43,36,36,44,42,38,45,46,43,42,44,44,38,37,51,40,41,40,45,39,46,45,49,48,46,47,41,46,40,42,44,40,45,44,43,38,42,41,40,48,45,40,42,41,46,43,38,44,45,33,40,43,46,43,45,43,43,38,40,42,48,44,37,40,43,41,40,41,43,38,41,41,42,40,41,51,55,53,49,50,100,100,100,100,100,100,100,100,100,100,100,53,45,48,51,61,51,49,38,46,54,50,55,50,51,49,52,53,56,53,47,48,51,48,45,50,48,52,49,48,47,50,54,51,46,49,49,50,52,55,48,52]" aria-hidden="true"></canvas>
+                  <input type="range" min="0" max="10.0" step="0.01" value="0" aria-label="Seek in Ours for Censor one word with a beep">
+                </div>
+              </div>
+              <p class="timestamp" hidden></p>
+              <p class="audio-error" role="status" hidden>Audio unavailable. Try playing again.</p>
+            </div>
+          </div>
+        </article>
+      </section>
+      <section class="modality" id="sound" aria-labelledby="heading-sound">
+        <div class="modality-header"><h3 id="heading-sound">Sound</h3></div>
+        <article class="example" id="demo-sound-add" aria-labelledby="title-sound-add" data-regions="[[2.22, 4.5]]">
+          <div class="example-copy">
+            <p class="operation">Source addition</p>
+            <h4 id="title-sound-add">Add a cheer after a goal</h4>
+            <p class="instruction">Add a cheering crowd sound after the sound of the football entering the net.</p>
+            <p class="listening-cue">Listen for the brief shout between the kick and the metallic clatter.</p>
+          </div>
+          <div class="tracks">
+            <div class="track input">
+              <p class="track-label">Original</p>
+              <audio controls preload="none" aria-label="Original for Add a cheer after a goal" src="audio/sound-add-input.wav"></audio>
+              <div class="transport" hidden>
+                <button type="button" class="play" aria-label="Play Original for Add a cheer after a goal" aria-pressed="false"></button>
+                <div class="seek">
+                  <canvas data-peaks="[11,10,10,9,9,7,11,9,10,9,9,10,11,8,17,13,17,14,13,9,9,11,8,11,14,10,11,11,11,11,11,13,20,10,9,12,11,13,10,10,9,10,9,12,9,9,16,11,8,9,11,9,16,12,8,12,15,17,9,12,10,10,10,8,11,12,17,10,7,11,10,12,15,14,12,11,10,13,15,19,18,13,10,17,14,10,12,10,76,57,19,27,22,15,14,12,9,10,16,10,14,14,16,14,14,12,13,14,15,49,33,21,24,25,20,21,18,16,14,12,13,14,13,12,12,51,23,19,14,19,16,18,18,18,22,22,27,24,24,16,23,21,17,15]" aria-hidden="true"></canvas>
+                  <input type="range" min="0" max="4.574" step="0.01" value="0" aria-label="Seek in Original for Add a cheer after a goal">
+                </div>
+              </div>
+              <p class="timestamp" hidden></p>
+              <p class="audio-error" role="status" hidden>Audio unavailable. Try playing again.</p>
+            </div>
+            <div class="track baseline">
+              <p class="track-label" title="AuK">Baseline</p>
+              <audio controls preload="none" aria-label="Baseline for Add a cheer after a goal" src="audio/sound-add-baseline.wav"></audio>
+              <div class="transport" hidden>
+                <button type="button" class="play" aria-label="Play Baseline for Add a cheer after a goal" aria-pressed="false"></button>
+                <div class="seek">
+                  <canvas data-peaks="[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,1,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,9,1,1,1,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]" aria-hidden="true"></canvas>
+                  <input type="range" min="0" max="4.56" step="0.01" value="0" aria-label="Seek in Baseline for Add a cheer after a goal">
+                </div>
+              </div>
+              <p class="timestamp" hidden></p>
+              <p class="audio-error" role="status" hidden>Audio unavailable. Try playing again.</p>
+            </div>
+            <div class="track ours">
+              <p class="track-label">Ours</p>
+              <audio controls preload="none" aria-label="Ours for Add a cheer after a goal" src="audio/sound-add-ours.wav"></audio>
+              <div class="transport" hidden>
+                <button type="button" class="play" aria-label="Play Ours for Add a cheer after a goal" aria-pressed="false"></button>
+                <div class="seek">
+                  <canvas data-peaks="[12,11,11,10,10,8,12,10,11,9,9,10,12,9,19,14,19,15,15,9,10,13,10,11,14,10,11,11,12,11,11,12,20,11,10,12,12,14,11,11,10,10,10,12,11,9,17,16,10,9,12,11,17,13,9,12,11,18,10,13,11,11,10,9,12,13,18,10,6,9,11,10,15,14,12,12,11,14,15,20,20,14,11,18,15,10,13,11,49,77,25,30,28,22,25,33,38,37,38,37,40,43,39,41,36,38,35,34,35,32,46,24,25,27,23,24,19,19,16,14,13,15,14,14,13,42,26,23,19,17,21,19,19,19,20,23,28,27,27,23,16,23,21,15]" aria-hidden="true"></canvas>
+                  <input type="range" min="0" max="4.56" step="0.01" value="0" aria-label="Seek in Ours for Add a cheer after a goal">
+                </div>
+              </div>
+              <p class="timestamp" hidden></p>
+              <p class="audio-error" role="status" hidden>Audio unavailable. Try playing again.</p>
+            </div>
+          </div>
+        </article>
+        <article class="example" id="demo-sound" aria-labelledby="title-sound" data-regions="[[1.25, 4.7], [9.25, 12.6], [13.2, 16.45]]">
+          <div class="example-copy">
+            <p class="operation">Source removal</p>
+            <h4 id="title-sound">Remove the audience laughter</h4>
+            <p class="instruction">Remove the audience laughter throughout the clip.</p>
+            <p class="listening-cue">Compare the audience laughter with the child’s own voice. Listen for the final “Oh!”</p>
+          </div>
+          <div class="tracks">
+            <div class="track input">
+              <p class="track-label">Original</p>
+              <audio controls preload="none" aria-label="Original for Remove the audience laughter" src="audio/sound-input.wav"></audio>
+              <div class="transport" hidden>
+                <button type="button" class="play" aria-label="Play Original for Remove the audience laughter" aria-pressed="false"></button>
+                <div class="seek">
+                  <canvas data-peaks="[25,30,25,11,41,37,25,23,33,19,30,16,19,8,3,4,21,33,25,6,8,7,8,9,11,11,12,32,21,35,25,25,35,30,25,22,32,28,21,21,28,17,10,8,30,24,24,34,25,40,25,19,7,6,4,6,10,31,30,24,32,28,14,27,19,35,29,22,10,11,11,12,9,6,6,38,32,10,37,28,8,33,30,25,26,26,26,15,8,11,19,32,32,32,27,22,19,21,16,29,22,23,26,24,19,14,17,15,37,35,23,24,20,14,14,27,29,24,19,38,9,35,34,17,12,24,19,18,23,33,36,35,35,31,31,34,28,29,28,25,23,22,14,16]" aria-hidden="true"></canvas>
+                  <input type="range" min="0" max="16.518" step="0.01" value="0" aria-label="Seek in Original for Remove the audience laughter">
+                </div>
+              </div>
+              <p class="timestamp" hidden></p>
+              <p class="audio-error" role="status" hidden>Audio unavailable. Try playing again.</p>
+            </div>
+            <div class="track baseline">
+              <p class="track-label" title="AuK">Baseline</p>
+              <audio controls preload="none" aria-label="Baseline for Remove the audience laughter" src="audio/sound-baseline.wav"></audio>
+              <div class="transport" hidden>
+                <button type="button" class="play" aria-label="Play Baseline for Remove the audience laughter" aria-pressed="false"></button>
+                <div class="seek">
+                  <canvas data-peaks="[26,33,26,15,39,40,26,23,37,23,34,21,20,9,4,4,20,34,25,11,8,8,9,11,14,13,15,36,24,34,29,19,38,31,27,23,32,26,22,17,30,19,7,7,29,26,26,37,24,50,24,20,10,6,5,7,11,34,32,34,31,23,24,27,18,32,30,18,12,12,12,12,9,7,6,44,32,10,37,34,11,36,35,27,10,26,28,24,9,11,18,25,39,37,34,26,23,21,20,26,29,25,34,27,21,16,16,19,38,37,27,26,20,15,10,30,28,23,21,37,19,35,35,18,14,20,20,22,28,40,38,42,39,34,35,33,33,31,28,29,23,26,18,15]" aria-hidden="true"></canvas>
+                  <input type="range" min="0" max="16.5" step="0.01" value="0" aria-label="Seek in Baseline for Remove the audience laughter">
+                </div>
+              </div>
+              <p class="timestamp" hidden></p>
+              <p class="audio-error" role="status" hidden>Audio unavailable. Try playing again.</p>
+            </div>
+            <div class="track ours">
+              <p class="track-label">Ours</p>
+              <audio controls preload="none" aria-label="Ours for Remove the audience laughter" src="audio/sound-ours.wav"></audio>
+              <div class="transport" hidden>
+                <button type="button" class="play" aria-label="Play Ours for Remove the audience laughter" aria-pressed="false"></button>
+                <div class="seek">
+                  <canvas data-peaks="[26,30,24,8,42,38,26,24,33,19,29,18,21,9,3,0,24,34,25,9,6,4,2,1,0,0,0,38,25,36,26,20,38,31,27,22,36,28,23,22,29,17,6,6,31,23,24,35,26,42,27,21,8,5,2,0,7,34,33,12,33,30,14,29,23,32,32,28,12,10,9,2,1,0,5,42,33,12,39,31,11,37,35,27,28,26,29,18,5,0,0,25,26,24,31,2,2,1,1,24,21,21,28,31,19,11,9,7,34,34,21,23,20,12,3,28,28,26,21,41,13,39,35,19,8,16,11,0,0,34,37,28,23,14,0,0,0,0,0,0,0,0,0,0]" aria-hidden="true"></canvas>
+                  <input type="range" min="0" max="16.5" step="0.01" value="0" aria-label="Seek in Ours for Remove the audience laughter">
+                </div>
+              </div>
+              <p class="timestamp" hidden></p>
+              <p class="audio-error" role="status" hidden>Audio unavailable. Try playing again.</p>
+            </div>
+          </div>
+        </article>
+        <article class="example" id="demo-sound-extract" aria-labelledby="title-sound-extract" data-scope="global">
+          <div class="example-copy">
+            <p class="operation">Source extraction</p>
+            <h4 id="title-sound-extract">Isolate barking and whining</h4>
+            <p class="instruction">Keep only the dogs. Remove the voices and background noise.</p>
+            <p class="listening-cue">Follow the dog’s howl as a person starts shouting over it.</p>
+          </div>
+          <div class="tracks">
+            <div class="track input">
+              <p class="track-label">Original</p>
+              <audio controls preload="none" aria-label="Original for Isolate barking and whining" src="audio/sound-extract-input.wav"></audio>
+              <div class="transport" hidden>
+                <button type="button" class="play" aria-label="Play Original for Isolate barking and whining" aria-pressed="false"></button>
+                <div class="seek">
+                  <canvas data-peaks="[44,57,40,31,20,69,86,53,50,24,10,5,54,46,80,35,50,61,61,21,27,39,30,34,46,27,23,14,47,88,80,75,56,42,38,34,40,47,47,37,48,48,53,62,53,49,49,51,38,38,32,30,46,51,51,38,33,57,44,42,58,61,63,61,62,48,75,77,53,80,57,43,72,81,67,68,45,47,62,60,47,63,52,74,68,77,65,67,62,71,61,69,51,42,34,36,28,36,38,57,51,44,34,30,26,9,9,50,54,65,50,78,57,78,68,53,55,54,62,84,67,76,66,61,55,33,26,11,4,2,1,1,0,0,1,23,32,22,37,53,57,64,55,51]" aria-hidden="true"></canvas>
+                  <input type="range" min="0" max="15.0" step="0.01" value="0" aria-label="Seek in Original for Isolate barking and whining">
+                </div>
+              </div>
+              <p class="timestamp" hidden></p>
+              <p class="audio-error" role="status" hidden>Audio unavailable. Try playing again.</p>
+            </div>
+            <div class="track baseline">
+              <p class="track-label" title="AuK">Baseline</p>
+              <audio controls preload="none" aria-label="Baseline for Isolate barking and whining" src="audio/sound-extract-baseline.wav"></audio>
+              <div class="transport" hidden>
+                <button type="button" class="play" aria-label="Play Baseline for Isolate barking and whining" aria-pressed="false"></button>
+                <div class="seek">
+                  <canvas data-peaks="[100,100,100,90,74,100,100,100,100,62,38,16,100,100,100,100,100,100,100,66,100,100,96,95,89,59,72,39,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,88,88,100,100,100,100,95,100,96,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,96,95,80,97,100,100,100,100,100,95,81,29,34,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,77,37,15,8,2,0,0,0,0,73,89,68,93,100,100,100,100,100]" aria-hidden="true"></canvas>
+                  <input type="range" min="0" max="15.0" step="0.01" value="0" aria-label="Seek in Baseline for Isolate barking and whining">
+                </div>
+              </div>
+              <p class="timestamp" hidden></p>
+              <p class="audio-error" role="status" hidden>Audio unavailable. Try playing again.</p>
+            </div>
+            <div class="track ours">
+              <p class="track-label">Ours</p>
+              <audio controls preload="none" aria-label="Ours for Isolate barking and whining" src="audio/sound-extract-ours.wav"></audio>
+              <div class="transport" hidden>
+                <button type="button" class="play" aria-label="Play Ours for Isolate barking and whining" aria-pressed="false"></button>
+                <div class="seek">
+                  <canvas data-peaks="[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,5,53,83,83,79,57,43,39,36,43,50,49,38,51,52,56,67,59,51,52,54,39,39,31,30,50,52,35,31,30,27,21,36,40,41,58,55,61,43,46,53,47,57,34,9,74,80,66,71,51,51,67,64,48,62,58,78,41,17,5,52,33,51,60,60,53,43,36,39,25,36,40,61,51,45,35,31,25,7,4,56,55,71,49,79,42,54,47,47,41,32,32,35,34,19,23,20,8,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]" aria-hidden="true"></canvas>
+                  <input type="range" min="0" max="15.0" step="0.01" value="0" aria-label="Seek in Ours for Isolate barking and whining">
+                </div>
+              </div>
+              <p class="timestamp" hidden></p>
+              <p class="audio-error" role="status" hidden>Audio unavailable. Try playing again.</p>
+            </div>
+          </div>
+        </article>
+        <article class="example" id="demo-sound-replace" aria-labelledby="title-sound-replace" data-scope="global">
+          <div class="example-copy">
+            <p class="operation">Source replacement</p>
+            <h4 id="title-sound-replace">Turn background noise into a beat</h4>
+            <p class="instruction">Turn the noise in the background into a rhythmic drum beat and keep the speech the same.</p>
+            <p class="listening-cue">Listen beneath the airport announcement for the new percussion.</p>
+          </div>
+          <div class="tracks">
+            <div class="track input">
+              <p class="track-label">Original</p>
+              <audio controls preload="none" aria-label="Original for Turn background noise into a beat" src="audio/sound-replace-input.wav"></audio>
+              <div class="transport" hidden>
+                <button type="button" class="play" aria-label="Play Original for Turn background noise into a beat" aria-pressed="false"></button>
+                <div class="seek">
+                  <canvas data-peaks="[75,90,78,80,65,86,87,71,67,73,90,61,47,90,82,64,64,69,71,47,43,56,84,81,68,82,93,87,67,54,83,48,93,84,69,79,62,94,91,81,77,62,49,95,91,83,52,83,66,90,86,86,85,87,57,71,71,91,83,71,46,43,46,40,42,40,37,89,92,84,47,89,76,73,64,58,47,86,85,68,62,58,65,62,63,57,45,33,37,93,82,70,68,53,88,78,44,65,89,78,55,92,94,74,61,54,48,42,55,87,84,76,91,52,92,78,75,84,50,49,42,43,41,67,94,95,88,75,54,56,48,38,43,44,91,90,89,77,53,45,78,95,91,85]" aria-hidden="true"></canvas>
+                  <input type="range" min="0" max="10.031" step="0.01" value="0" aria-label="Seek in Original for Turn background noise into a beat">
+                </div>
+              </div>
+              <p class="timestamp" hidden></p>
+              <p class="audio-error" role="status" hidden>Audio unavailable. Try playing again.</p>
+            </div>
+            <div class="track baseline">
+              <p class="track-label" title="AuK">Baseline</p>
+              <audio controls preload="none" aria-label="Baseline for Turn background noise into a beat" src="audio/sound-replace-baseline.wav"></audio>
+              <div class="transport" hidden>
+                <button type="button" class="play" aria-label="Play Baseline for Turn background noise into a beat" aria-pressed="false"></button>
+                <div class="seek">
+                  <canvas data-peaks="[100,100,100,100,100,100,100,100,100,100,100,100,90,100,100,100,100,100,100,86,82,99,100,100,100,100,100,100,100,99,100,89,100,100,100,100,100,100,100,100,100,100,86,100,100,100,100,100,100,100,100,100,100,100,100,100,97,100,100,100,83,76,89,85,75,62,73,94,100,100,83,100,100,100,100,100,96,100,100,100,100,100,100,100,100,97,84,70,69,100,100,100,100,88,100,100,95,100,100,100,100,100,100,100,100,100,97,94,89,100,100,100,100,100,100,100,100,100,100,99,94,82,82,100,100,100,100,100,100,98,94,84,80,77,98,100,100,100,100,85,96,100,100,100]" aria-hidden="true"></canvas>
+                  <input type="range" min="0" max="10.02" step="0.01" value="0" aria-label="Seek in Baseline for Turn background noise into a beat">
+                </div>
+              </div>
+              <p class="timestamp" hidden></p>
+              <p class="audio-error" role="status" hidden>Audio unavailable. Try playing again.</p>
+            </div>
+            <div class="track ours">
+              <p class="track-label">Ours</p>
+              <audio controls preload="none" aria-label="Ours for Turn background noise into a beat" src="audio/sound-replace-ours.wav"></audio>
+              <div class="transport" hidden>
+                <button type="button" class="play" aria-label="Play Ours for Turn background noise into a beat" aria-pressed="false"></button>
+                <div class="seek">
+                  <canvas data-peaks="[81,96,80,86,70,90,97,76,71,75,97,69,51,92,91,73,69,55,53,36,69,54,89,87,56,95,100,94,52,56,87,51,100,92,79,82,69,100,100,91,85,75,48,100,97,94,46,97,74,100,93,100,98,98,60,67,47,92,92,85,41,32,43,55,32,16,32,71,100,92,34,100,91,80,76,66,69,92,93,68,67,56,63,62,47,47,45,47,43,100,98,71,76,42,94,86,51,61,100,92,64,97,99,76,63,56,46,42,50,100,90,82,99,63,100,90,84,90,55,53,69,37,16,57,100,100,99,88,63,50,51,44,27,24,58,100,100,88,59,29,59,100,100,95]" aria-hidden="true"></canvas>
+                  <input type="range" min="0" max="10.02" step="0.01" value="0" aria-label="Seek in Ours for Turn background noise into a beat">
+                </div>
+              </div>
+              <p class="timestamp" hidden></p>
+              <p class="audio-error" role="status" hidden>Audio unavailable. Try playing again.</p>
+            </div>
+          </div>
+        </article>
+        <article class="example" id="demo-sound-tempo" aria-labelledby="title-sound-tempo" data-scope="global">
+          <div class="example-copy">
+            <p class="operation">Event rate</p>
+            <h4 id="title-sound-tempo">Speed up the metronome</h4>
+            <p class="instruction">Increase the tempo of the metronome.</p>
+            <p class="listening-cue">Count the clicks in the same time window across all three versions.</p>
+          </div>
+          <div class="tracks">
+            <div class="track input">
+              <p class="track-label">Original</p>
+              <audio controls preload="none" aria-label="Original for Speed up the metronome" src="audio/sound-tempo-input.wav"></audio>
+              <div class="transport" hidden>
+                <button type="button" class="play" aria-label="Play Original for Speed up the metronome" aria-pressed="false"></button>
+                <div class="seek">
+                  <canvas data-peaks="[1,1,1,1,1,2,1,2,1,1,1,2,2,2,2,2,2,1,2,2,1,2,2,2,2,42,21,9,7,5,5,4,3,3,2,2,2,2,2,3,9,37,15,9,6,6,4,3,3,2,3,2,2,2,1,2,40,17,11,8,7,6,5,4,3,3,3,2,2,2,2,3,34,13,9,7,6,6,5,3,3,2,2,2,2,2,2,31,22,11,9,7,6,5,4,3,3,3,3,2,2,2,4,27,12,8,7,5,4,3,3,2,2,2,1,2,1,1,26,17,10,8,6,5,4,3,3,2,2,2,2,2,2,3,26,11,9,7,5,4,4,3,3,2]" aria-hidden="true"></canvas>
+                  <input type="range" min="0" max="3.739" step="0.01" value="0" aria-label="Seek in Original for Speed up the metronome">
+                </div>
+              </div>
+              <p class="timestamp" hidden></p>
+              <p class="audio-error" role="status" hidden>Audio unavailable. Try playing again.</p>
+            </div>
+            <div class="track baseline">
+              <p class="track-label" title="AuK">Baseline</p>
+              <audio controls preload="none" aria-label="Baseline for Speed up the metronome" src="audio/sound-tempo-baseline.wav"></audio>
+              <div class="transport" hidden>
+                <button type="button" class="play" aria-label="Play Baseline for Speed up the metronome" aria-pressed="false"></button>
+                <div class="seek">
+                  <canvas data-peaks="[1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,3,2,1,1,1,1,1,2,1,1,1,1,1,1,1,2,1,0,0,1,1,1,1,1,1,1,1,1,1,1,1,0,0,0,0,1,1,1,1,1,1,1,1,1,1,1,1,2,1,1,1,2,2,2,1,1,1,2,1,1,1,1,1,2,1,1,1,2,1,1,1,1,1,1,1,1,1,1,3,1,1,1,1,2,1,1,1,1,1,1,0,1,0,1,1,0,0,1,1,1,1,1,1,1,1,1,1,1,1,1,1,0,0,1,1,1,1,1,1]" aria-hidden="true"></canvas>
+                  <input type="range" min="0" max="3.72" step="0.01" value="0" aria-label="Seek in Baseline for Speed up the metronome">
+                </div>
+              </div>
+              <p class="timestamp" hidden></p>
+              <p class="audio-error" role="status" hidden>Audio unavailable. Try playing again.</p>
+            </div>
+            <div class="track ours">
+              <p class="track-label">Ours</p>
+              <audio controls preload="none" aria-label="Ours for Speed up the metronome" src="audio/sound-tempo-ours.wav"></audio>
+              <div class="transport" hidden>
+                <button type="button" class="play" aria-label="Play Ours for Speed up the metronome" aria-pressed="false"></button>
+                <div class="seek">
+                  <canvas data-peaks="[2,1,1,1,2,3,1,2,1,2,2,3,2,2,2,2,2,1,2,2,2,2,2,2,2,43,32,11,7,5,4,5,4,12,19,12,8,2,2,2,5,50,20,10,6,6,6,4,3,18,20,9,4,2,2,2,40,39,14,11,7,8,7,6,12,22,13,8,3,2,2,2,32,16,11,10,8,8,6,4,12,22,12,11,5,2,2,27,40,12,11,9,8,6,5,5,16,17,9,6,3,2,2,35,20,12,9,7,6,4,3,20,19,10,6,2,2,1,3,27,17,10,7,6,6,5,4,13,17,10,4,2,2,2,28,26,11,10,7,6,4,4,4,3]" aria-hidden="true"></canvas>
+                  <input type="range" min="0" max="3.72" step="0.01" value="0" aria-label="Seek in Ours for Speed up the metronome">
+                </div>
+              </div>
+              <p class="timestamp" hidden></p>
+              <p class="audio-error" role="status" hidden>Audio unavailable. Try playing again.</p>
+            </div>
+          </div>
+        </article>
+        <article class="example" id="demo-sound-denoise" aria-labelledby="title-sound-denoise" data-scope="global">
+          <div class="example-copy">
+            <p class="operation">Denoising</p>
+            <h4 id="title-sound-denoise">Remove background noise</h4>
+            <p class="instruction">Clean up the noise behind the narration.</p>
+            <p class="listening-cue">Listen behind the words “taking out the trash” and in the pause that follows.</p>
+          </div>
+          <div class="tracks">
+            <div class="track input">
+              <p class="track-label">Original</p>
+              <audio controls preload="none" aria-label="Original for Remove background noise" src="audio/sound-denoise-input.wav"></audio>
+              <div class="transport" hidden>
+                <button type="button" class="play" aria-label="Play Original for Remove background noise" aria-pressed="false"></button>
+                <div class="seek">
+                  <canvas data-peaks="[23,26,44,45,44,42,44,43,43,81,82,70,63,42,73,84,86,81,79,78,83,81,83,86,74,62,69,65,56,37,32,34,35,64,72,66,34,37,38,54,45,28,20,17,29,21,18,29,23,29,37,44,45,22,16,46,55,56,65,69,63,38,34,44,46,29,36,39,37,31,30,84,85,86,82,70,36,30,43,44,36,42,31,25,21,26,30,24,23,23,67,70,48,30,58,71,76,65,50,39,41,38,32,55,84,84,81,61,64,42,37,25,21,22,28,47,66,64,56,60,60,52,26,26,27,26,71,66,55,54,46,38,17,21,56,61,46,34,31,26,30,33,31,31]" aria-hidden="true"></canvas>
+                  <input type="range" min="0" max="3.8" step="0.01" value="0" aria-label="Seek in Original for Remove background noise">
+                </div>
+              </div>
+              <p class="timestamp" hidden></p>
+              <p class="audio-error" role="status" hidden>Audio unavailable. Try playing again.</p>
+            </div>
+            <div class="track baseline">
+              <p class="track-label" title="AuK">Baseline</p>
+              <audio controls preload="none" aria-label="Baseline for Remove background noise" src="audio/sound-denoise-baseline.wav"></audio>
+              <div class="transport" hidden>
+                <button type="button" class="play" aria-label="Play Baseline for Remove background noise" aria-pressed="false"></button>
+                <div class="seek">
+                  <canvas data-peaks="[23,28,42,44,36,33,39,39,38,76,69,67,62,37,72,81,85,85,83,74,79,76,80,81,78,63,69,64,53,36,34,33,32,65,68,58,33,38,35,49,39,21,16,14,27,17,18,23,14,27,30,45,46,18,10,46,51,53,66,66,61,34,34,44,42,25,25,42,34,32,27,79,85,91,83,72,46,26,36,38,38,31,26,17,8,4,2,2,1,16,69,68,43,25,55,69,72,66,53,29,33,34,20,58,78,84,82,59,65,38,33,17,15,15,24,45,61,63,55,56,57,49,21,27,24,22,64,65,54,46,46,40,13,11,56,57,45,30,25,18,21,23,22,28]" aria-hidden="true"></canvas>
+                  <input type="range" min="0" max="3.8" step="0.01" value="0" aria-label="Seek in Baseline for Remove background noise">
+                </div>
+              </div>
+              <p class="timestamp" hidden></p>
+              <p class="audio-error" role="status" hidden>Audio unavailable. Try playing again.</p>
+            </div>
+            <div class="track ours">
+              <p class="track-label">Ours</p>
+              <audio controls preload="none" aria-label="Ours for Remove background noise" src="audio/sound-denoise-ours.wav"></audio>
+              <div class="transport" hidden>
+                <button type="button" class="play" aria-label="Play Ours for Remove background noise" aria-pressed="false"></button>
+                <div class="seek">
+                  <canvas data-peaks="[23,27,44,45,36,28,31,34,39,80,65,65,62,38,77,85,86,87,85,77,84,78,87,85,78,64,70,67,50,38,32,33,35,69,74,62,34,29,32,53,43,18,17,14,28,18,14,30,16,30,26,48,47,18,13,47,52,58,67,70,63,35,34,42,43,25,25,36,37,29,25,85,88,92,85,71,41,25,38,43,41,38,29,17,6,4,1,0,0,15,69,71,44,23,57,73,75,69,55,27,30,35,19,57,83,90,88,61,65,41,33,18,14,14,25,50,64,69,56,58,58,54,20,24,20,26,67,67,59,45,49,37,12,10,61,61,43,31,25,20,27,25,20,23]" aria-hidden="true"></canvas>
+                  <input type="range" min="0" max="3.8" step="0.01" value="0" aria-label="Seek in Ours for Remove background noise">
+                </div>
+              </div>
+              <p class="timestamp" hidden></p>
+              <p class="audio-error" role="status" hidden>Audio unavailable. Try playing again.</p>
+            </div>
+          </div>
+        </article>
+      </section>
+      <section class="modality" id="music" aria-labelledby="heading-music">
+        <div class="modality-header"><h3 id="heading-music">Music</h3></div>
+        <article class="example" id="demo-music" aria-labelledby="title-music" data-scope="global">
+          <div class="example-copy">
+            <p class="operation">Source extraction</p>
+            <h4 id="title-music">Extract the background music</h4>
+            <p class="instruction">Extract the background music from this audio.</p>
+            <p class="listening-cue">Listen for the quiet melody under the applause and the high cheer.</p>
+          </div>
+          <div class="tracks">
+            <div class="track input">
+              <p class="track-label">Original</p>
+              <audio controls preload="none" aria-label="Original for Extract the background music" src="audio/music-input.wav"></audio>
+              <div class="transport" hidden>
+                <button type="button" class="play" aria-label="Play Original for Extract the background music" aria-pressed="false"></button>
+                <div class="seek">
+                  <canvas data-peaks="[45,38,39,37,39,41,38,35,35,31,26,29,28,34,27,26,22,26,35,22,25,21,27,32,38,26,31,38,29,39,30,28,28,26,40,32,39,30,28,37,32,30,27,39,33,33,26,42,33,31,37,31,29,32,38,32,25,35,41,29,30,29,38,38,37,36,40,38,38,32,23,39,33,36,24,40,31,38,39,37,34,38,31,40,32,29,39,37,32,38,40,40,34,32,33,41,36,37,35,24,38,37,27,25,39,35,33,27,34,35,29,28,30,31,43,37,32,35,30,38,24,39,31,41,33,37,31,39,38,37,29,33,24,33,40,33,29,35,33,34,28,28,32,39]" aria-hidden="true"></canvas>
+                  <input type="range" min="0" max="8.8" step="0.01" value="0" aria-label="Seek in Original for Extract the background music">
+                </div>
+              </div>
+              <p class="timestamp" hidden></p>
+              <p class="audio-error" role="status" hidden>Audio unavailable. Try playing again.</p>
+            </div>
+            <div class="track baseline">
+              <p class="track-label" title="AuK">Baseline</p>
+              <audio controls preload="none" aria-label="Baseline for Extract the background music" src="audio/music-baseline.wav"></audio>
+              <div class="transport" hidden>
+                <button type="button" class="play" aria-label="Play Baseline for Extract the background music" aria-pressed="false"></button>
+                <div class="seek">
+                  <canvas data-peaks="[76,41,30,38,44,49,45,41,35,31,25,29,24,25,20,20,18,21,22,17,16,16,17,17,10,9,8,8,10,11,10,14,14,16,16,15,12,17,22,24,29,27,18,18,18,21,15,9,7,9,13,15,17,21,18,24,18,18,16,15,17,14,7,6,7,8,6,5,6,7,9,9,6,4,3,2,2,3,2,2,2,4,4,2,2,10,9,8,8,6,4,4,3,3,4,3,2,4,2,4,3,2,2,2,3,4,4,4,2,3,3,3,3,3,2,2,3,3,2,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,4,8,18,20]" aria-hidden="true"></canvas>
+                  <input type="range" min="0" max="8.8" step="0.01" value="0" aria-label="Seek in Baseline for Extract the background music">
+                </div>
+              </div>
+              <p class="timestamp" hidden></p>
+              <p class="audio-error" role="status" hidden>Audio unavailable. Try playing again.</p>
+            </div>
+            <div class="track ours">
+              <p class="track-label">Ours</p>
+              <audio controls preload="none" aria-label="Ours for Extract the background music" src="audio/music-ours.wav"></audio>
+              <div class="transport" hidden>
+                <button type="button" class="play" aria-label="Play Ours for Extract the background music" aria-pressed="false"></button>
+                <div class="seek">
+                  <canvas data-peaks="[11,9,9,10,13,13,14,12,11,11,13,15,14,13,14,14,13,12,13,14,14,15,14,14,14,12,14,15,16,17,16,18,16,15,15,15,14,12,12,11,10,11,7,5,6,6,7,9,9,11,13,13,9,8,8,10,10,13,14,16,15,15,15,14,14,14,13,12,11,11,10,14,14,14,15,13,12,13,13,12,13,13,11,10,8,14,13,9,13,13,14,14,15,16,17,17,16,16,15,14,14,15,16,16,16,16,14,11,12,11,11,14,15,15,14,13,13,16,17,13,12,12,15,14,13,9,8,8,9,9,4,6,7,13,13,13,9,11,12,13,14,13,19,26]" aria-hidden="true"></canvas>
+                  <input type="range" min="0" max="8.8" step="0.01" value="0" aria-label="Seek in Ours for Extract the background music">
+                </div>
+              </div>
+              <p class="timestamp" hidden></p>
+              <p class="audio-error" role="status" hidden>Audio unavailable. Try playing again.</p>
+            </div>
+          </div>
+        </article>
+        <article class="example" id="demo-music-birds" aria-labelledby="title-music-birds" data-scope="global">
+          <div class="example-copy">
+            <p class="operation">Music addition</p>
+            <h4 id="title-music-birds">Score the birdsong</h4>
+            <p class="instruction">Add soothing background music to all moments where bird chirping occurs.</p>
+            <p class="listening-cue">Listen for the soft chords behind the high, quick bird calls.</p>
+          </div>
+          <div class="tracks">
+            <div class="track input">
+              <p class="track-label">Original</p>
+              <audio controls preload="none" aria-label="Original for Score the birdsong" src="audio/music-birds-input.wav"></audio>
+              <div class="transport" hidden>
+                <button type="button" class="play" aria-label="Play Original for Score the birdsong" aria-pressed="false"></button>
+                <div class="seek">
+                  <canvas data-peaks="[39,39,35,34,30,42,30,29,24,24,29,29,33,29,39,27,27,28,30,36,28,27,27,27,31,29,24,23,27,31,32,35,37,41,42,42,43,39,33,58,59,65,67,69,66,61,61,66,66,61,57,57,58,67,73,74,69,71,75,71,70,63,66,72,69,66,56,48,44,40,58,64,50,48,58,64,44,51,48,52,41,42,39,47,38,45,42,33,37,37,29,36,34,28,40,28,34,36,29,35,31,29,39,23,38,37,31,38,32,30,42,26,34,41,26,37,33,21,40,23,23,38,24,35,41,20,38,36,22,40,30,21,37,25,23,38,18,28,38,24,33,35,29,37]" aria-hidden="true"></canvas>
+                  <input type="range" min="0" max="3.613" step="0.01" value="0" aria-label="Seek in Original for Score the birdsong">
+                </div>
+              </div>
+              <p class="timestamp" hidden></p>
+              <p class="audio-error" role="status" hidden>Audio unavailable. Try playing again.</p>
+            </div>
+            <div class="track baseline">
+              <p class="track-label" title="AuK">Baseline</p>
+              <audio controls preload="none" aria-label="Baseline for Score the birdsong" src="audio/music-birds-baseline.wav"></audio>
+              <div class="transport" hidden>
+                <button type="button" class="play" aria-label="Play Baseline for Score the birdsong" aria-pressed="false"></button>
+                <div class="seek">
+                  <canvas data-peaks="[44,48,36,34,38,44,28,31,22,24,23,34,33,28,41,20,27,29,28,40,24,22,21,25,29,22,21,10,19,26,31,36,37,39,49,45,53,40,42,58,72,81,91,89,86,67,72,75,83,74,72,52,59,85,87,92,85,85,93,85,84,90,68,85,82,75,65,52,51,49,67,68,65,61,55,70,54,50,57,63,44,44,52,61,51,55,52,27,30,38,30,25,26,26,31,26,40,54,22,22,37,24,26,27,20,33,18,25,26,10,34,21,9,19,22,16,18,13,14,23,13,40,26,18,19,8,19,16,18,18,14,18,22,29,21,41,28,19,26,16,24,50,27,39]" aria-hidden="true"></canvas>
+                  <input type="range" min="0" max="3.6" step="0.01" value="0" aria-label="Seek in Baseline for Score the birdsong">
+                </div>
+              </div>
+              <p class="timestamp" hidden></p>
+              <p class="audio-error" role="status" hidden>Audio unavailable. Try playing again.</p>
+            </div>
+            <div class="track ours">
+              <p class="track-label">Ours</p>
+              <audio controls preload="none" aria-label="Ours for Score the birdsong" src="audio/music-birds-ours.wav"></audio>
+              <div class="transport" hidden>
+                <button type="button" class="play" aria-label="Play Ours for Score the birdsong" aria-pressed="false"></button>
+                <div class="seek">
+                  <canvas data-peaks="[47,45,41,41,43,51,41,38,36,40,39,45,47,46,44,45,41,43,45,49,41,38,37,46,42,49,41,35,38,45,48,41,52,51,50,54,57,47,47,67,72,77,89,89,85,73,79,76,88,80,79,67,68,86,97,90,89,82,86,93,87,97,75,88,83,83,76,65,59,55,64,71,65,57,59,71,54,56,62,58,47,54,57,62,49,52,51,39,43,43,37,40,43,37,50,39,42,44,33,41,39,36,39,41,36,43,30,34,40,29,44,39,28,46,35,32,43,29,39,42,34,46,32,39,46,33,31,41,32,37,42,32,35,44,34,45,44,34,44,35,33,39,43,43]" aria-hidden="true"></canvas>
+                  <input type="range" min="0" max="3.6" step="0.01" value="0" aria-label="Seek in Ours for Score the birdsong">
+                </div>
+              </div>
+              <p class="timestamp" hidden></p>
+              <p class="audio-error" role="status" hidden>Audio unavailable. Try playing again.</p>
+            </div>
+          </div>
+        </article>
+        <article class="example" id="demo-music-voice" aria-labelledby="title-music-voice" data-scope="global">
+          <div class="example-copy">
+            <p class="operation">Vocal timbre</p>
+            <h4 id="title-music-voice">Change the singing voice</h4>
+            <p class="instruction">Change the vocal in this music from a female voice to a male voice.</p>
+            <p class="listening-cue">Compare the sustained opening syllable and the phrasing over the guitar.</p>
+          </div>
+          <div class="tracks">
+            <div class="track input">
+              <p class="track-label">Original</p>
+              <audio controls preload="none" aria-label="Original for Change the singing voice" src="audio/music-voice-input.wav"></audio>
+              <div class="transport" hidden>
+                <button type="button" class="play" aria-label="Play Original for Change the singing voice" aria-pressed="false"></button>
+                <div class="seek">
+                  <canvas data-peaks="[16,33,31,35,41,41,37,22,23,20,17,15,17,19,25,47,55,68,60,50,47,44,37,38,28,35,51,49,41,53,50,49,32,25,24,17,16,24,28,29,42,37,35,33,22,20,25,28,22,20,20,22,22,36,40,41,41,37,35,28,27,22,36,31,48,16,32,33,41,46,34,26,30,28,18,16,31,28,34,30,29,30,25,18,13,32,32,26,21,24,19,23,29,34,34,25,18,25,26,24,26,29,33,28,22,38,35,32,32,35,33,33,30,16,16,11,12,25,25,19,17,18,15,40,42,38,34,31,27,25,39,49,44,34,35,32,31,29,24,21,22,27,19,19]" aria-hidden="true"></canvas>
+                  <input type="range" min="0" max="17.513" step="0.01" value="0" aria-label="Seek in Original for Change the singing voice">
+                </div>
+              </div>
+              <p class="timestamp" hidden></p>
+              <p class="audio-error" role="status" hidden>Audio unavailable. Try playing again.</p>
+            </div>
+            <div class="track baseline">
+              <p class="track-label" title="AuK">Baseline</p>
+              <audio controls preload="none" aria-label="Baseline for Change the singing voice" src="audio/music-voice-baseline.wav"></audio>
+              <div class="transport" hidden>
+                <button type="button" class="play" aria-label="Play Baseline for Change the singing voice" aria-pressed="false"></button>
+                <div class="seek">
+                  <canvas data-peaks="[0,45,56,61,67,76,64,32,31,25,20,12,26,32,37,77,88,100,100,84,78,72,71,68,44,55,82,78,67,93,85,86,61,52,42,31,24,18,31,42,44,46,47,48,33,23,13,7,10,8,8,5,21,35,62,69,69,59,60,41,30,27,53,50,79,30,49,57,67,78,57,57,34,32,24,22,35,36,25,48,53,55,51,28,20,14,9,12,3,39,36,49,44,50,57,45,32,23,21,28,28,39,48,49,19,59,66,51,27,62,56,56,50,29,30,21,4,1,0,1,1,0,0,5,8,7,8,2,0,19,44,74,66,60,56,56,48,46,28,25,20,12,1,5]" aria-hidden="true"></canvas>
+                  <input type="range" min="0" max="17.5" step="0.01" value="0" aria-label="Seek in Baseline for Change the singing voice">
+                </div>
+              </div>
+              <p class="timestamp" hidden></p>
+              <p class="audio-error" role="status" hidden>Audio unavailable. Try playing again.</p>
+            </div>
+            <div class="track ours">
+              <p class="track-label">Ours</p>
+              <audio controls preload="none" aria-label="Ours for Change the singing voice" src="audio/music-voice-ours.wav"></audio>
+              <div class="transport" hidden>
+                <button type="button" class="play" aria-label="Play Ours for Change the singing voice" aria-pressed="false"></button>
+                <div class="seek">
+                  <canvas data-peaks="[30,51,52,71,64,68,63,31,33,33,28,26,41,48,50,93,98,97,94,82,79,80,60,40,36,41,61,52,84,86,90,88,79,57,31,28,25,26,36,34,68,84,78,46,30,28,25,31,23,21,21,24,25,72,90,81,75,74,60,35,36,28,79,66,74,8,74,81,86,80,65,49,37,28,27,23,51,45,52,79,86,82,60,27,20,34,35,27,21,45,36,52,74,68,61,43,25,25,28,26,33,45,50,55,47,86,54,60,58,85,88,72,34,19,19,13,12,26,25,21,18,18,17,44,47,45,37,34,29,28,98,100,67,49,71,84,64,36,37,32,26,28,20,21]" aria-hidden="true"></canvas>
+                  <input type="range" min="0" max="17.5" step="0.01" value="0" aria-label="Seek in Ours for Change the singing voice">
+                </div>
+              </div>
+              <p class="timestamp" hidden></p>
+              <p class="audio-error" role="status" hidden>Audio unavailable. Try playing again.</p>
+            </div>
+          </div>
+        </article>
+        <article class="example" id="demo-music-vocals" aria-labelledby="title-music-vocals" data-scope="global">
+          <div class="example-copy">
+            <p class="operation">Accompaniment removal</p>
+            <h4 id="title-music-vocals">Isolate the lead vocal</h4>
+            <p class="instruction">Remove all background music and retain only the dry vocals.</p>
+            <p class="listening-cue">The piano is especially clear in the short gap between vocal phrases.</p>
+          </div>
+          <div class="tracks">
+            <div class="track input">
+              <p class="track-label">Original</p>
+              <audio controls preload="none" aria-label="Original for Isolate the lead vocal" src="audio/music-vocals-input.wav"></audio>
+              <div class="transport" hidden>
+                <button type="button" class="play" aria-label="Play Original for Isolate the lead vocal" aria-pressed="false"></button>
+                <div class="seek">
+                  <canvas data-peaks="[7,6,26,53,46,60,50,48,48,60,54,41,21,45,60,48,45,35,55,56,43,45,50,50,58,57,61,62,53,43,41,41,38,43,45,44,37,48,35,37,33,41,41,38,40,43,46,46,51,50,51,34,30,23,23,37,41,40,42,36,49,45,40,32,37,41,39,33,30,46,44,45,39,29,26,26,17,39,43,63,59,59,55,67,64,63,62,50,66,60,62,56,56,68,62,65,52,59,64,57,58,53,43,28,25,17,43,47,47,45,45,54,58,58,51,45,68,75,63,30,27,64,52,51,57,61,59,54,45,43,50,52,49,52,74,72,73,67,64,65,60,59,54,52]" aria-hidden="true"></canvas>
+                  <input type="range" min="0" max="11.691" step="0.01" value="0" aria-label="Seek in Original for Isolate the lead vocal">
+                </div>
+              </div>
+              <p class="timestamp" hidden></p>
+              <p class="audio-error" role="status" hidden>Audio unavailable. Try playing again.</p>
+            </div>
+            <div class="track baseline">
+              <p class="track-label" title="AuK">Baseline</p>
+              <audio controls preload="none" aria-label="Baseline for Isolate the lead vocal" src="audio/music-vocals-baseline.wav"></audio>
+              <div class="transport" hidden>
+                <button type="button" class="play" aria-label="Play Baseline for Isolate the lead vocal" aria-pressed="false"></button>
+                <div class="seek">
+                  <canvas data-peaks="[11,8,24,58,44,77,60,65,56,61,60,50,17,27,68,63,53,51,63,65,54,54,54,56,67,70,76,75,67,54,47,45,54,44,50,50,45,54,50,42,41,29,37,39,44,51,55,57,67,66,57,42,32,20,31,29,46,43,48,44,41,40,35,37,39,44,41,31,29,19,13,10,9,13,18,25,19,50,49,72,79,73,72,73,78,75,76,62,68,79,78,74,58,76,77,77,66,57,61,59,62,57,54,36,30,20,38,49,50,49,51,52,65,67,63,58,63,79,65,50,37,79,75,65,69,61,65,54,50,49,46,66,66,68,65,74,83,74,70,66,71,68,64,58]" aria-hidden="true"></canvas>
+                  <input type="range" min="0" max="11.68" step="0.01" value="0" aria-label="Seek in Baseline for Isolate the lead vocal">
+                </div>
+              </div>
+              <p class="timestamp" hidden></p>
+              <p class="audio-error" role="status" hidden>Audio unavailable. Try playing again.</p>
+            </div>
+            <div class="track ours">
+              <p class="track-label">Ours</p>
+              <audio controls preload="none" aria-label="Ours for Isolate the lead vocal" src="audio/music-vocals-ours.wav"></audio>
+              <div class="transport" hidden>
+                <button type="button" class="play" aria-label="Play Ours for Isolate the lead vocal" aria-pressed="false"></button>
+                <div class="seek">
+                  <canvas data-peaks="[8,6,30,35,41,60,44,44,38,40,39,33,2,38,56,45,39,31,53,53,45,43,42,48,59,61,64,62,49,41,41,37,33,38,41,41,35,43,31,31,29,29,28,36,40,43,49,48,54,53,47,33,29,12,25,30,37,38,39,34,34,35,29,33,39,39,35,27,20,11,7,5,3,11,15,17,13,38,33,64,64,63,58,60,61,62,62,41,66,67,61,57,43,68,69,66,56,43,44,50,51,45,42,23,17,7,34,42,42,40,40,46,48,44,41,39,64,67,55,28,25,62,56,48,50,46,36,32,36,33,50,56,48,51,48,60,62,56,53,53,57,58,51,55]" aria-hidden="true"></canvas>
+                  <input type="range" min="0" max="11.68" step="0.01" value="0" aria-label="Seek in Ours for Isolate the lead vocal">
+                </div>
+              </div>
+              <p class="timestamp" hidden></p>
+              <p class="audio-error" role="status" hidden>Audio unavailable. Try playing again.</p>
+            </div>
+          </div>
+        </article>
+        <article class="example" id="demo-music-tempo" aria-labelledby="title-music-tempo" data-scope="global">
+          <div class="example-copy">
+            <p class="operation">Tempo change</p>
+            <h4 id="title-music-tempo">Slow the track down</h4>
+            <p class="instruction">Make the tempo of the music slower.</p>
+            <p class="listening-cue">Compare the spacing of the beats. The next vocal phrase enters later in the slower version.</p>
+          </div>
+          <div class="tracks">
+            <div class="track input">
+              <p class="track-label">Original</p>
+              <audio controls preload="none" aria-label="Original for Slow the track down" src="audio/music-tempo-input.wav"></audio>
+              <div class="transport" hidden>
+                <button type="button" class="play" aria-label="Play Original for Slow the track down" aria-pressed="false"></button>
+                <div class="seek">
+                  <canvas data-peaks="[84,75,64,67,67,62,58,99,92,71,64,98,96,85,85,68,73,75,71,50,60,59,75,73,65,95,93,72,65,74,78,75,74,65,100,100,97,92,83,72,64,55,51,43,96,57,45,36,69,53,52,43,21,93,56,57,55,36,69,56,61,21,93,66,59,33,10,57,57,54,49,99,100,88,92,98,90,87,81,75,99,100,94,97,95,96,95,86,71,97,100,99,100,90,92,85,87,79,71,100,98,96,89,93,96,89,74,69,99,100,88,83,88,98,99,78,79,100,100,82,85,83,84,85,74,67,97,99,83,95,85,83,93,84,78,100,100,98,99,98,90,92,99,84]" aria-hidden="true"></canvas>
+                  <input type="range" min="0" max="7.754" step="0.01" value="0" aria-label="Seek in Original for Slow the track down">
+                </div>
+              </div>
+              <p class="timestamp" hidden></p>
+              <p class="audio-error" role="status" hidden>Audio unavailable. Try playing again.</p>
+            </div>
+            <div class="track baseline">
+              <p class="track-label" title="AuK">Baseline</p>
+              <audio controls preload="none" aria-label="Baseline for Slow the track down" src="audio/music-tempo-baseline.wav"></audio>
+              <div class="transport" hidden>
+                <button type="button" class="play" aria-label="Play Baseline for Slow the track down" aria-pressed="false"></button>
+                <div class="seek">
+                  <canvas data-peaks="[85,70,57,94,91,86,80,81,86,95,80,85,76,96,84,84,92,98,100,88,62,61,83,100,100,93,76,90,96,100,100,100,100,94,100,89,96,97,96,90,24,36,42,52,43,11,14,30,52,92,88,83,52,100,88,94,94,89,81,95,92,90,35,100,100,100,33,95,100,87,90,74,87,98,100,100,98,93,92,88,100,100,85,100,100,96,100,100,86,100,100,100,100,97,94,97,88,100,100,90,96,100,100,100,100,100,100,77,100,100,92,84,99,100,100,100,93,96,36,30,19,19,21,23,28,50,49,97,100,100,100,64,100,100,90,100,100,76,100,87,100,100,100,99]" aria-hidden="true"></canvas>
+                  <input type="range" min="0" max="7.74" step="0.01" value="0" aria-label="Seek in Baseline for Slow the track down">
+                </div>
+              </div>
+              <p class="timestamp" hidden></p>
+              <p class="audio-error" role="status" hidden>Audio unavailable. Try playing again.</p>
+            </div>
+            <div class="track ours">
+              <p class="track-label">Ours</p>
+              <audio controls preload="none" aria-label="Ours for Slow the track down" src="audio/music-tempo-ours.wav"></audio>
+              <div class="transport" hidden>
+                <button type="button" class="play" aria-label="Play Ours for Slow the track down" aria-pressed="false"></button>
+                <div class="seek">
+                  <canvas data-peaks="[86,75,75,79,72,66,81,75,62,68,63,63,53,51,51,49,88,91,73,65,64,65,53,62,52,57,95,89,85,85,74,74,78,69,56,56,43,69,62,64,61,60,64,53,41,45,53,52,53,49,66,64,73,70,66,56,52,65,82,78,79,57,64,64,68,70,66,72,64,77,71,84,82,75,71,65,58,65,92,100,94,77,72,80,83,78,81,79,66,59,56,55,49,49,49,45,32,30,38,82,77,69,47,45,41,36,34,39,34,50,63,56,55,54,54,39,30,26,17,38,50,51,50,53,58,59,46,50,32,35,41,57,63,47,54,56,58,32,12,8,22,50,49,67]" aria-hidden="true"></canvas>
+                  <input type="range" min="0" max="7.74" step="0.01" value="0" aria-label="Seek in Ours for Slow the track down">
+                </div>
+              </div>
+              <p class="timestamp" hidden></p>
+              <p class="audio-error" role="status" hidden>Audio unavailable. Try playing again.</p>
+            </div>
+          </div>
+        </article>
+        <article class="example" id="demo-music-add" aria-labelledby="title-music-add" data-scope="global">
+          <div class="example-copy">
+            <p class="operation">Background music</p>
+            <h4 id="title-music-add">Add music beneath a voice</h4>
+            <p class="instruction">Add relaxing background music to this audio.</p>
+            <p class="listening-cue">Listen for the soft keys in the pauses around “edible” and “flammable.”</p>
+          </div>
+          <div class="tracks">
+            <div class="track input">
+              <p class="track-label">Original</p>
+              <audio controls preload="none" aria-label="Original for Add music beneath a voice" src="audio/music-add-input.wav"></audio>
+              <div class="transport" hidden>
+                <button type="button" class="play" aria-label="Play Original for Add music beneath a voice" aria-pressed="false"></button>
+                <div class="seek">
+                  <canvas data-peaks="[40,46,41,67,54,56,41,55,61,26,7,3,44,53,53,30,29,4,3,7,3,4,15,3,6,28,82,77,59,31,21,22,16,38,13,15,47,40,44,47,35,71,67,66,56,8,9,7,6,6,46,59,58,34,39,5,4,4,6,16,8,7,4,3,15,79,76,73,44,19,3,6,17,3,15,67,54,65,76,61,80,73,59,53,6,6,33,61,100,100,62,46,12,11,8,31,100,100,100,81,31,6,20,25,29,31,27,28,30,23,83,100,100,76,78,100,100,100,95,73,9,5,5,82,93,90,88,50,42,33,5,4,4,6,5,4,13,100,100,100,94,47,14,5]" aria-hidden="true"></canvas>
+                  <input type="range" min="0" max="19.4" step="0.01" value="0" aria-label="Seek in Original for Add music beneath a voice">
+                </div>
+              </div>
+              <p class="timestamp" hidden></p>
+              <p class="audio-error" role="status" hidden>Audio unavailable. Try playing again.</p>
+            </div>
+            <div class="track baseline">
+              <p class="track-label" title="AuK">Baseline</p>
+              <audio controls preload="none" aria-label="Baseline for Add music beneath a voice" src="audio/music-add-baseline.wav"></audio>
+              <div class="transport" hidden>
+                <button type="button" class="play" aria-label="Play Baseline for Add music beneath a voice" aria-pressed="false"></button>
+                <div class="seek">
+                  <canvas data-peaks="[38,41,40,64,56,65,47,53,55,25,8,3,48,54,52,34,28,4,3,7,3,6,16,4,6,26,88,72,59,35,17,24,20,42,17,19,46,39,42,42,34,71,74,62,54,10,9,5,6,5,43,61,56,36,32,5,4,4,5,13,8,8,3,4,16,90,78,78,45,15,4,11,14,4,12,72,58,69,90,58,88,79,65,58,7,6,36,62,100,100,57,49,14,11,8,28,100,100,100,75,37,7,22,35,45,40,32,40,47,26,91,100,100,87,91,100,100,100,98,78,9,5,5,95,100,96,97,43,42,35,5,5,5,5,5,4,13,100,100,100,99,44,13,6]" aria-hidden="true"></canvas>
+                  <input type="range" min="0" max="19.4" step="0.01" value="0" aria-label="Seek in Baseline for Add music beneath a voice">
+                </div>
+              </div>
+              <p class="timestamp" hidden></p>
+              <p class="audio-error" role="status" hidden>Audio unavailable. Try playing again.</p>
+            </div>
+            <div class="track ours">
+              <p class="track-label">Ours</p>
+              <audio controls preload="none" aria-label="Ours for Add music beneath a voice" src="audio/music-add-ours.wav"></audio>
+              <div class="transport" hidden>
+                <button type="button" class="play" aria-label="Play Ours for Add music beneath a voice" aria-pressed="false"></button>
+                <div class="seek">
+                  <canvas data-peaks="[34,42,52,72,56,59,46,59,64,28,53,42,52,62,59,56,58,51,46,61,46,40,39,49,37,34,88,78,61,41,30,37,30,50,43,37,43,48,48,48,37,76,69,65,55,66,55,45,41,37,47,67,60,37,38,19,18,61,61,47,43,61,56,47,45,90,81,84,72,58,89,81,79,75,59,71,63,74,87,64,86,76,59,53,62,53,53,57,100,100,84,72,55,45,68,57,100,100,100,85,52,44,39,36,38,37,33,36,34,25,87,100,100,80,79,100,100,100,94,76,48,40,35,87,97,94,95,66,65,51,29,23,47,54,41,33,31,100,100,100,97,48,79,65]" aria-hidden="true"></canvas>
+                  <input type="range" min="0" max="19.4" step="0.01" value="0" aria-label="Seek in Ours for Add music beneath a voice">
+                </div>
+              </div>
+              <p class="timestamp" hidden></p>
+              <p class="audio-error" role="status" hidden>Audio unavailable. Try playing again.</p>
+            </div>
+          </div>
+        </article>
+      </section>
+    </div>
+  </main>
+</body>
+</html>
