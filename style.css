@@ -309,3 +309,17 @@ button.track-label:hover, .tracks:has(.playing) .track:not(.playing) .track-labe
 @media (max-width: 370px) {
   #paper:not([href]) { display: flex; flex-direction: column; gap: .08rem; }
 }
+@media (prefers-reduced-motion: no-preference) {
+  .lily .spark { transform-box: fill-box; transform-origin: center; animation: sparkle 1.3s .48s backwards; }
+  .lily .spark + .spark { animation-delay: .65s; }
+  .signature h1:hover .spark { animation: twinkle 1.4s ease-in-out; }
+  .signature h1:hover .happy { animation: hop .92s cubic-bezier(.4,0,.25,1); }
+  @keyframes hop {
+    15% { transform: translateY(3px) scale(1.04,.95); }
+    35% { transform: translateY(-6px) rotate(7deg); }
+    52% { transform: translateY(1px) scale(1.02,.98); }
+    72% { transform: translateY(-3px) rotate(-4deg); }
+  }
+  @keyframes sparkle { 0% { transform: rotate(-60deg) scale(0); } 46% { transform: rotate(10deg) scale(1.25); } }
+  @keyframes twinkle { 25% { transform: rotate(45deg) scale(.55); } 55% { transform: rotate(90deg) scale(1.25); } 100% { transform: rotate(180deg); } }
+}
