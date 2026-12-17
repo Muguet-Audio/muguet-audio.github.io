@@ -1,3 +1,4 @@
+const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)");
 const players = [...document.querySelectorAll(".track audio")];
 function drawWave(canvas, peaks, color, progress) {
   const { width, height } = canvas.getBoundingClientRect();
@@ -23,7 +24,17 @@ function drawWave(canvas, peaks, color, progress) {
   }
   ctx.globalAlpha = 1;
   if (progress > 0 && progress < 1) {
-    ctx.fillRect(width * progress, 2, 1.2, height - 4);
+    const x = width * progress;
+    const light = ctx.createLinearGradient(x - 25, 0, x + 6, 0);
+    light.addColorStop(0, "transparent");
+    light.addColorStop(.8, color);
+    light.addColorStop(1, "transparent");
+    ctx.fillStyle = light;
+    ctx.globalAlpha = .25;
+    ctx.fillRect(x - 25, 0, 31, height);
+    ctx.globalAlpha = 1;
+    ctx.fillStyle = "#fff";
+    ctx.fillRect(x, 0, 1.5, height);
   }
 }
 
@@ -53,6 +64,9 @@ function showCategory() {
     if (link.hash === "#" + section.id) link.setAttribute("aria-current", "true");
     else link.removeAttribute("aria-current");
   }
+  const index = sections.indexOf(section);
+  document.querySelector(".categories").style.setProperty("--tab-x", index * 100 + "%");
+  document.querySelectorAll(".credits > div").forEach((el, i) => el.classList.toggle("chosen", i === index));
   if (target === section) document.getElementById("demos").scrollIntoView();
   else if (target?.matches(".example")) target.scrollIntoView();
 }
@@ -69,6 +83,22 @@ showCategory();
 
 function setupExample(example) {
   const globalEdit = example.dataset.scope === "global";
+  const guides = [];
+  const tracks = example.querySelector(".tracks");
+  function preview(seconds, source) {
+    tracks.classList.add("previewing");
+    for (const { guide, range } of guides) {
+      const fraction = Math.min(1, seconds / Number(range.max));
+      guide.style.left = fraction * 100 + "%";
+      if (range === source) {
+        guide.dataset.tip = seconds.toFixed(2) + "s";
+        guide.style.setProperty("--tip-offset", fraction < .17 ? "0%" : fraction > .83 ? "-100%" : "-50%");
+      } else delete guide.dataset.tip;
+    }
+  }
+  function clearPreview() {
+    tracks.classList.remove("previewing");
+  }
   for (const track of example.querySelectorAll(".track")) {
     let selected = -1;
     function select(index) {
@@ -82,6 +112,19 @@ function setupExample(example) {
     const canvas = track.querySelector("canvas");
     const range = track.querySelector("input");
     const time = track.querySelector(".timestamp");
+    const guide = document.createElement("span");
+    guide.className = "seek-guide";
+    guide.setAttribute("aria-hidden", "true");
+    range.before(guide);
+    guides.push({ guide, range });
+    const labelElement = track.querySelector(".track-label");
+    const swap = document.createElement("button");
+    swap.type = "button";
+    swap.className = "track-label";
+    swap.textContent = labelElement.textContent;
+    swap.title = "Switch to " + swap.textContent + " at the same point";
+    swap.setAttribute("aria-label", swap.title);
+    labelElement.replaceWith(swap);
     const error = track.querySelector(".audio-error");
     const peaks = JSON.parse(canvas.dataset.peaks);
     const color = getComputedStyle(track).getPropertyValue("--role").trim();
@@ -103,7 +146,12 @@ function setupExample(example) {
       range.value = position;
       range.setAttribute("aria-valuetext", position.toFixed(2) + " of " + duration().toFixed(2) + " seconds");
       time.textContent = position.toFixed(1) + " / " + duration().toFixed(1) + "s";
-      drawWave(canvas, peaks, color, position / duration());
+      const progress = position / duration();
+      if (!audio.paused && !reducedMotion.matches) {
+        const level = peaks[Math.floor(progress * peaks.length)] || 0;
+        button.style.setProperty("--pulse", 1 + level / 650);
+      }
+      drawWave(canvas, peaks, color, progress);
     }
     function seek(seconds) {
       if (audio.readyState > 0) {
@@ -168,6 +216,19 @@ function setupExample(example) {
       }
       play();
     });
+    swap.addEventListener("click", () => {
+      const active = [...tracks.querySelectorAll("audio")].find(other => !other.paused);
+      if (!active || active === audio) {
+        button.click();
+        return;
+      }
+      const currentTrack = active.closest(".track");
+      const cue = [...currentTrack.querySelectorAll(".region")].findIndex(el => el.classList.contains("selected"));
+      const time = Math.min(active.currentTime, duration() - .01);
+      select(cue);
+      seek(time);
+      play();
+    });
     range.addEventListener("input", () => {
       pauseOthers(audio);
       if (selected !== -1) select(-1);
@@ -194,6 +255,7 @@ function setupExample(example) {
     });
     range.addEventListener("pointermove", event => {
       const pos = positionAt(event.clientX);
+      if (event.pointerType === "mouse" || pointer) preview(pos, range);
       if (!pointer || pointer.id !== event.pointerId) {
         if (event.pointerType === "mouse") hoverRegion(hit(pos));
         return;
@@ -212,13 +274,17 @@ function setupExample(example) {
       const pos = positionAt(event.clientX);
       const cue = pointer.dragging ? -1 : hit(pos);
       pointer = null;
+      clearPreview();
       select(cue);
       seek(cue === -1 ? pos : regions[cue][0]);
       play();
     });
     range.addEventListener("lostpointercapture", () => { pointer = null; });
-    range.addEventListener("pointerleave", () => hoverRegion(-1));
-    if (globalEdit) range.setAttribute("title", "Full-track edit · Tap to play from the start or drag to seek");
+    range.addEventListener("pointerleave", () => {
+      clearPreview();
+      hoverRegion(-1);
+    });
+    range.addEventListener("pointercancel", clearPreview);
     const keys = regions.map((_, i) => String(i + 1));
     range.setAttribute("aria-keyshortcuts", keys.join(" "));
     range.setAttribute("aria-description", "Press " + keys.join(" or ") + " to play a marked passage. Use arrow keys to seek.");
@@ -247,3 +313,96 @@ if ("ResizeObserver" in window && document.createElement("canvas").getContext("2
   document.documentElement.classList.add("enhanced");
   document.querySelectorAll(".example").forEach(setupExample);
 }
+
+// Animate only examples entering the viewport, including after a tab change.
+if ("IntersectionObserver" in window) {
+  const observer = new IntersectionObserver(changes => {
+    for (const change of changes) {
+      const el = change.target;
+      if (change.isIntersecting) el.classList.add("arrive");
+      else if (el.closest(".modality").hidden) el.classList.remove("arrive");
+    }
+  });
+  document.querySelectorAll(".modality").forEach(section => {
+    section.querySelectorAll(".example").forEach((card, index) => {
+      card.style.setProperty("--delay", (index % 4) * 48 + "ms");
+      observer.observe(card);
+    });
+  });
+}
+
+// Tapered oscillating lines flank the wordmark. Pause outside the viewport.
+function setupRibbons() {
+  const canvas = document.querySelector(".swell");
+  const ctx = canvas.getContext("2d");
+  if (!ctx) return;
+  const title = document.querySelector(".signature h1");
+  let width, height, span, frame, last = 0;
+  let visible = true;
+  let aim = 0, lift = 0;
+  function paint(now) {
+    if (!width || !height) return;
+    const t = reducedMotion.matches ? 0 : now * .0008;
+    lift += (aim - lift) * .13;
+    ctx.clearRect(0, 0, width, height);
+    for (const side of [-1, 1]) {
+      ctx.save();
+      ctx.translate(side === 1 ? width : 0, height / 2);
+      if (side === 1) ctx.scale(-1, 1);
+      const gradient = ctx.createLinearGradient(0, 0, span, 0);
+      gradient.addColorStop(0, "rgba(132,164,244,0)");
+      gradient.addColorStop(.36, "#80aaff");
+      gradient.addColorStop(.7, "#68f0c8");
+      gradient.addColorStop(1, "rgba(104,240,200,0)");
+      ctx.strokeStyle = gradient;
+      for (let n = 0; n < 18; n++) {
+        const offset = n / 17;
+        ctx.lineWidth = n % 6 === 0 ? 1.25 : .78;
+        ctx.globalAlpha = n % 6 === 0 ? .52 : .23;
+        ctx.beginPath();
+        for (let x = 0; x <= span; x += 2) {
+          const u = x / span;
+          const envelope = Math.sin(Math.PI * u) ** 1.5;
+          const phase = 8.8 * u - t * 1.5 + side * .7 + offset * 2.6;
+          const undulation = .64 * Math.sin(phase) + .36 * Math.sin(13 * u + t - offset * 1.5);
+          const y = (height * .31 * undulation + lift * 28) * envelope;
+          ctx.lineTo(x, y);
+        }
+        ctx.stroke();
+      }
+      ctx.restore();
+    }
+  }
+  function tick(now) {
+    if (now - last > 32) { paint(now); last = now; }
+    frame = requestAnimationFrame(tick);
+  }
+  function refresh() {
+    cancelAnimationFrame(frame);
+    width = canvas.clientWidth;
+    height = canvas.clientHeight;
+    if (!width || !visible || document.hidden) return;
+    const ratio = Math.min(window.devicePixelRatio || 1, 2);
+    canvas.width = Math.round(width * ratio);
+    canvas.height = Math.round(height * ratio);
+    ctx.setTransform(ratio, 0, 0, ratio, 0, 0);
+    span = (width - title.offsetWidth) / 2 - 8;
+    paint(performance.now());
+    if (!reducedMotion.matches) frame = requestAnimationFrame(tick);
+  }
+  const header = document.querySelector(".masthead");
+  header.addEventListener("pointermove", e => {
+    const bounds = canvas.getBoundingClientRect();
+    aim = Math.max(-1, Math.min(1, (e.clientY - bounds.top) / bounds.height * 2 - 1));
+  });
+  header.addEventListener("pointerleave", () => { aim = 0; });
+  new IntersectionObserver(entries => {
+    visible = entries[0].isIntersecting;
+    refresh();
+  }).observe(canvas);
+  new ResizeObserver(refresh).observe(canvas);
+  document.addEventListener("visibilitychange", refresh);
+  reducedMotion.addEventListener("change", refresh);
+  refresh();
+}
+if ("IntersectionObserver" in window && "ResizeObserver" in window) setupRibbons();

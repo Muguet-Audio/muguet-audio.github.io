@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" fill="none">
+  <title>Muguet — lily of the valley</title>
+  <defs>
+    <linearGradient id="leaf" x1="0" y1="0" x2=".75" y2="1">
+      <stop stop-color="#c6ffdf"/><stop offset=".5" stop-color="#75e8bf"/><stop offset="1" stop-color="#2cbfa9"/>
+    </linearGradient>
+    <linearGradient id="petal" x1=".4" y1=".15" x2=".85" y2="1">
+      <stop stop-color="white"/><stop offset="1" stop-color="#b4eee2"/>
+    </linearGradient>
+  </defs>
+  <path d="M38 106C8 92 5 63 10 32c24 18 34 42 30 66-5-20-13-33-21-43 10 17 15 34 19 51Z" fill="url(#leaf)"/>
+  <path d="M38 107C39 19 77-6 95 25M48 52q1-15 21-7M64 20q8-7 14 6" stroke="url(#leaf)" stroke-width="4.5" stroke-linecap="round"/>
+  <path d="M37 111c12-32 35-37 69-40-14 7-20 27-44 34-9 3-15 3-19 4 11-10 24-19 39-25-18 4-32 13-45 27Z" fill="url(#leaf)"/>
+  <g fill="url(#petal)">
+    <g transform="translate(96 23) rotate(-24) scale(.67)"><path class="bell" d="M0 0C-17 0-11 20-19 24q3 6 12 2 7 9 14 0 8 4 12-2C11 20 17 0 0 0Z"/></g>
+    <g transform="translate(77 23) rotate(-7) scale(.72)"><path class="bell" d="M0 0C-17 0-11 20-19 24q3 6 12 2 7 9 14 0 8 4 12-2C11 20 17 0 0 0Z"/></g>
+    <g transform="translate(66 42) rotate(3)">
+      <g class="bell">
+        <path d="M0 0C-17 0-11 20-19 24q3 6 12 2 7 9 14 0 8 4 12-2C11 20 17 0 0 0Z"/>
+        <path d="M-7 15v3m3.5-7v10M0 7v17m3.5-12v9M7 15v3" stroke="#148379" stroke-linecap="round" stroke-width="1.9"/>
+      </g>
+    </g>
+  </g>
+</svg>
