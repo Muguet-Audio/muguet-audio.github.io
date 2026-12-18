@@ -7,8 +7,8 @@
   <meta name="theme-color" content="#0c1621">
   <link rel="icon" type="image/png" href="muguet.png">
   <title>Muguet · Precise Audio Editing</title>
-  <link rel="stylesheet" href="style.css?v=077681da62">
-  <script src="player.js?v=cdcfb7fc0b" defer></script>
+  <link rel="stylesheet" href="style.css?v=b78c19fed4">
+  <script src="player.js?v=dd3a578e26" defer></script>
 </head>
 <body>
   <a class="skip" href="#demos">Skip to audio demos</a>
@@ -33,8 +33,8 @@
             <span>Yunxiang Chen<sup>7</sup></span>
             <span>Houdun Liu<sup>7</sup></span>
             <span>Su Feng<sup>7</sup></span>
-            <span>Lei Xie<sup>5</sup></span>
-            <span>Liumeng Xue<sup>1</sup></span>
+            <span>Lei Xie<sup>5,†</sup></span>
+            <span>Liumeng Xue<sup>1,†</sup></span>
           </div>
           <div class="affiliations" aria-label="Affiliations">
             <span><sup>1</sup> Nanjing University</span>
@@ -45,11 +45,11 @@
             <span><sup>6</sup> Central South University</span>
             <span><sup>7</sup> Shenzhen Pimei Technology Co., Ltd.</span>
           </div>
-          <p class="equal"><sup>*</sup> Equal contribution</p>
+          <p class="equal"><sup>*</sup> Equal contribution &nbsp; &nbsp; <sup>†</sup> Corresponding authors</p>
           <nav class="resources" aria-label="Project links">
             <a href="#demos"><span class="mark" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>Audio demos</a>
-            <!-- Add the public URL as the href of #paper when available. -->
-            <a id="paper"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 3h9l5 5v13H5zM14 3v6h5M9 13h6m-6 4h4"/></svg>Paper<small>Coming soon</small></a>
+            <a href="#video"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="4"/><path d="M10 9L15 12L10 15Z" fill="currentColor" stroke-linejoin="round"/></svg>Video</a>
+            <a id="paper" href="https://arxiv.org/abs/2612.29252"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 3h9l5 5v13H5zM14 3v6h5M9 13h6m-6 4h4"/></svg>Paper</a>
             <a href="https://audio-editing-challenge.github.io/"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h12v5a6 6 0 0 1-12 0V3ZM6 5H2v2a5 5 0 0 0 5 5m11-7h4v2a5 5 0 0 1-5 5m-5 2v6m-4 1h8"/></svg>Challenge</a>
           </nav>
     </header>
@@ -82,6 +82,39 @@
           </ol>
       </aside>
     </div>
+    <section class="overview shell" id="video" aria-labelledby="intro-heading">
+      <div class="cinema">
+        <video controls playsinline preload="none" poster="resonance.webp" width="1920" height="1080" aria-label="Muguet audio editing demonstrations in Mandarin">
+          <source src="muguet-demo.mp4?v=bloom4" type="video/mp4">
+          <a href="muguet-demo.mp4?v=bloom4">Watch the demonstration video</a>
+        </video>
+        <div class="cover" hidden>
+          <canvas class="orbit" aria-hidden="true"></canvas>
+          <span class="film-brand"><button type="button" class="film-bell" aria-label="Play the Muguet flower chime"><img src="muguet.png" alt=""></button><span class="film-name">Muguet</span></span>
+          <span class="film-headline">Precise Audio Editing</span>
+          <span class="film-tagline">Change What You Want,<br>Preserve the Rest</span>
+          <button type="button" class="film-action" aria-label="Play demonstration video, 2 minutes 27 seconds"><span class="cover-label"><svg viewBox="0 0 32 32" aria-hidden="true"><path fill="currentColor" d="M10 6Q10 4 12 5L28 15Q30 16 28 17L12 27Q10 28 10 26Z"/></svg></span><strong>Watch demos</strong><span class="runtime">02:27</span></button>
+          <span class="film-affiliations" aria-hidden="true">
+            <span class="unit-line"><span>Nanjing University</span><span>Jilin University</span><span>Waseda University</span></span>
+            <span class="unit-line"><span>Tsinghua University</span><span>Northwestern Polytechnical University</span></span>
+            <span class="unit-line"><span>Central South University</span><span>Shenzhen Pimei Technology Co., Ltd.</span></span>
+          </span>
+        </div>
+      </div>
+      <div class="intro-copy">
+        <h2 id="intro-heading">Introduction</h2>
+        <p>Replace “eight” with “coffee” in a recording of someone counting. Can you still hear the same voice, at the same pace, counting from one to ten? Muguet uses natural language to make edits like this across speech, sound and music.</p>
+        <p>We fine-tuned <a href="https://auk-project.github.io/">AuK</a> with LoRA on <strong>1.3 million paired examples</strong>. We then used DiffusionART for reinforcement learning on <strong>12.8 thousand examples</strong>, rewarding edits that follow the instruction and preserve everything else.</p>
+        <nav class="chapters" aria-label="Jump to a video example">
+          <button type="button" data-start="11.05"><time>0:11</time>Replace a word</button>
+          <button type="button" data-start="23.16"><time>0:23</time>Drums to claps</button>
+          <button type="button" data-start="37.55"><time>0:37</time>Remove laughter</button>
+          <button type="button" data-start="57.20"><time>0:57</time>Isolate music</button>
+          <button type="button" data-start="72.58"><time>1:12</time>Isolate vocals</button>
+          <button type="button" data-start="94.34"><time>1:34</time>Violin to piano</button>
+        </nav>
+      </div>
+    </section>
     <div class="shell demos" id="demos">
       <div class="demo-intro">
         <h2>Audio demos</h2>
